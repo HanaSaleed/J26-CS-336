@@ -1,0 +1,4 @@
+,files,rows_raw,exact_dups,conflict_rows,outside_range,shifted_dropped,rows_kept,corrupted_blanked
+disk,"linux_disk_1.csv, linux_disk_2.csv",1927361,439,1922,1,66,1924933,
+memory,"linux_memory1.csv, linux_memory2.csv",2000000,76,2369,152602,0,1844953,37554
+process,"Linux_process_1.csv, Linux_process_2.csv",1927968,70,2675,63,0,1925160,
