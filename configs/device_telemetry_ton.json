@@ -1,0 +1,14 @@
+{
+  "dataset": "TON_IoT Linux (Processed_Linux_dataset)",
+  "time_zone": "UTC",
+  "range_convention": "[start, end): start included, end excluded",
+  "common_range_utc": ["2019-04-02 14:54:15", "2019-05-11 16:38:27"],
+  "label": "binary (label column); type used as interpretive context only",
+  "split_utc": {
+    "train": [["2019-04-02 14:54:15", "2019-04-28 00:00:00"]],
+    "test":  [["2019-04-28 00:00:00", "2019-04-29 00:00:00"],
+              ["2019-04-30 00:00:00", "2019-05-05 00:00:00"]],
+    "demo":  [["2019-04-29 00:00:00", "2019-04-30 00:00:00"],
+              ["2019-05-05 00:00:00", "2019-05-11 16:38:27"]]
+  }
+}
