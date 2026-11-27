@@ -10,5 +10,10 @@
               ["2019-04-30 00:00:00", "2019-05-05 00:00:00"]],
     "demo":  [["2019-04-29 00:00:00", "2019-04-30 00:00:00"],
               ["2019-05-05 00:00:00", "2019-05-11 16:38:27"]]
+  },
+  "window": {
+    "size_s": 60,
+    "label_rule": "attack if combined attack share (mean over disk, memory, process) > 0 and in a run of >= 3 consecutive such minutes",
+    "min_run_minutes": 3
   }
 }
