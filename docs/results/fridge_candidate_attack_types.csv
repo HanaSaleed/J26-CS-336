@@ -1,0 +1,17 @@
+model,attack_type,rows,detected,recall
+random_forest_balanced,backdoor,35568,17567,0.4938990103463788
+random_forest_balanced,password,8984,4439,0.4941006233303651
+random_forest_balanced,ransomware,2902,1387,0.4779462439696761
+random_forest_balanced,xss,2042,1012,0.49559255631733595
+extra_trees_balanced,backdoor,35568,18454,0.5188371569950517
+extra_trees_balanced,password,8984,4672,0.5200356188780053
+extra_trees_balanced,ransomware,2902,1445,0.49793246037215716
+extra_trees_balanced,xss,2042,1067,0.5225269343780607
+hist_gradient_boosting_weighted,backdoor,35568,18807,0.5287618083670715
+hist_gradient_boosting_weighted,password,8984,4702,0.5233748886910062
+hist_gradient_boosting_weighted,ransomware,2902,1474,0.5079255685733977
+hist_gradient_boosting_weighted,xss,2042,1076,0.5269343780607247
+isolation_forest_normal_only,backdoor,35568,226,0.006354026090868196
+isolation_forest_normal_only,password,8984,63,0.00701246660730187
+isolation_forest_normal_only,ransomware,2902,17,0.00585802894555479
+isolation_forest_normal_only,xss,2042,14,0.0068560235063663075

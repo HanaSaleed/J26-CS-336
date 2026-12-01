@@ -26,6 +26,7 @@ src/apt_detection/physical_sensor/__init__.py
 src/apt_detection/physical_sensor/evaluate.py
 src/apt_detection/physical_sensor/predict.py
 src/apt_detection/physical_sensor/preprocessing.py
+src/apt_detection/physical_sensor/temporal.py
 src/apt_detection/physical_sensor/train.py
 src/apt_detection_iiot.egg-info/PKG-INFO
 src/apt_detection_iiot.egg-info/SOURCES.txt

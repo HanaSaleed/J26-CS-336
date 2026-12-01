@@ -3,5 +3,7 @@ Name: apt-detection-iiot
 Version: 0.1.0
 Summary: Combined multi-signal APT detection research prototype
 Requires-Python: >=3.10
+Requires-Dist: pandas<4.0,>=2.0
+Requires-Dist: scikit-learn<2.0,>=1.3
 Provides-Extra: dev
 Requires-Dist: pytest<10,>=8; extra == "dev"

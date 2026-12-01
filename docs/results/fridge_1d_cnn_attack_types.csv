@@ -1,0 +1,5 @@
+model,attack_type,windows,detected,recall
+1d_cnn_30_timestamp_window_stride5,backdoor,3318,2959,0.8918022905364678
+1d_cnn_30_timestamp_window_stride5,password,45,32,0.7111111111111111
+1d_cnn_30_timestamp_window_stride5,ransomware,325,294,0.9046153846153846
+1d_cnn_30_timestamp_window_stride5,xss,168,82,0.4880952380952381

@@ -1,0 +1,4 @@
+model,date,normal_windows,false_alarms,false_alarm_rate
+1d_cnn_30_timestamp_window_stride5,2019-04-27,3604,2445,0.6784128745837957
+1d_cnn_30_timestamp_window_stride5,2019-04-28,182,167,0.9175824175824175
+1d_cnn_30_timestamp_window_stride5,2019-04-29,3570,3210,0.8991596638655462
