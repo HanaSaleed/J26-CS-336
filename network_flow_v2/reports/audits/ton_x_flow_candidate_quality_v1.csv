@@ -1,0 +1,27 @@
+dataset,concept,column,rows,placeholder_n,placeholder_pct,verified_equivalent,numeric_valid_n,invalid_nonplaceholder_n,zero_n,negative_n,observed_min,observed_max,numeric_examples
+ton_iot,source_port,src_port,211043,0,0.0,False,211043.0,0.0,0.0,0.0,1.0,65528.0,"4444, 49180, 49180"
+ton_iot,destination_port,dst_port,211043,0,0.0,False,211043.0,0.0,34.0,0.0,0.0,65467.0,"49178, 8080, 8080"
+ton_iot,duration,duration,211043,0,0.0,False,211043.0,0.0,60013.0,0.0,0.0,93516.92917,"290.371539, 0.000102, 0.000148"
+ton_iot,source_payload_bytes,src_bytes,211043,0,0.0,False,211043.0,0.0,138156.0,0.0,0.0,3890855126.0,"101568, 0, 0"
+ton_iot,destination_payload_bytes,dst_bytes,211043,0,0.0,False,211043.0,0.0,148893.0,0.0,0.0,3913853482.0,"2592, 0, 0"
+ton_iot,missed_bytes,missed_bytes,211043,0,0.0,False,211043.0,0.0,208098.0,0.0,0.0,1854527046.0,"0, 0, 0"
+ton_iot,source_packets,src_pkts,211043,0,0.0,False,211043.0,0.0,17094.0,0.0,0.0,24623.0,"108, 1, 1"
+ton_iot,destination_packets,dst_pkts,211043,0,0.0,False,211043.0,0.0,83234.0,0.0,0.0,121942.0,"31, 1, 1"
+ton_iot,source_ip_bytes,src_ip_bytes,211043,0,0.0,False,211043.0,0.0,17094.0,0.0,0.0,6522626.0,"108064, 52, 52"
+ton_iot,destination_ip_bytes,dst_ip_bytes,211043,0,0.0,False,211043.0,0.0,83234.0,0.0,0.0,86395523.0,"3832, 40, 40"
+ton_iot,protocol,proto,211043,0,0.0,False,,,,,,,
+ton_iot,service,service,211043,132032,62.562,False,,,,,,,
+ton_iot,connection_state,conn_state,211043,0,0.0,False,,,,,,,
+x_iiotid,source_port,Scr_port,820834,154,0.019,False,820680.0,0.0,0.0,0.0,3.0,65535.0,"49278, 39769, 59050"
+x_iiotid,destination_port,Des_port,820834,154,0.019,False,820680.0,0.0,705.0,0.0,0.0,65389.0,"80, 53, 53"
+x_iiotid,duration,Duration,820834,75761,9.23,False,745073.0,0.0,0.0,0.0,1e-06,9331.420034,"0.67369, 0.000083, 0.000132"
+x_iiotid,source_payload_bytes,Scr_bytes,820834,223871,27.274,False,596963.0,0.0,74900.0,0.0,0.0,1665228.0,"13437, 78, 38"
+x_iiotid,destination_payload_bytes,Des_bytes,820834,223871,27.274,False,596963.0,0.0,175941.0,0.0,0.0,19359682.0,"34924, 0, 38"
+x_iiotid,missed_bytes,missed_bytes,820834,154,0.019,False,820680.0,0.0,820351.0,0.0,0.0,1882937.0,"0, 0, 0"
+x_iiotid,source_packets,Scr_pkts,820834,152743,18.608,False,668091.0,0.0,67.0,0.0,0.0,65541.0,"105, 2, 1"
+x_iiotid,destination_packets,Des_pkts,820834,152743,18.608,False,668091.0,0.0,174182.0,0.0,0.0,65575.0,"105, 0, 1"
+x_iiotid,source_ip_bytes,Scr_ip_bytes,820834,152743,18.608,False,668090.0,1.0,67.0,0.0,0.0,4194548.0,"18905, 134, 66"
+x_iiotid,destination_ip_bytes,Des_ip_bytes,820834,152743,18.608,False,668091.0,0.0,174182.0,0.0,0.0,20110090.0,"40392, 0, 66"
+x_iiotid,protocol,Protocol,820834,154,0.019,False,,,,,,,
+x_iiotid,service,Service,820834,0,0.0,False,,,,,,,
+x_iiotid,connection_state,Conn_state,820834,0,0.0,False,,,,,,,
