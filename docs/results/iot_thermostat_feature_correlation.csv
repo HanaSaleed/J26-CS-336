@@ -1,2 +1,3 @@
-,current_temperature
-current_temperature,1.0
+,current_temperature,thermostat_status
+current_temperature,1.0,0.32396825563628356
+thermostat_status,0.32396825563628356,1.0
