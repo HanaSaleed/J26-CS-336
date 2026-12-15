@@ -14,6 +14,14 @@
   "window": {
     "size_s": 60,
     "label_rule": "attack if combined attack share (mean over disk, memory, process) > 0 and in a run of >= 3 consecutive such minutes",
-    "min_run_minutes": 3
+    "min_run_minutes": 3,
+    "exclude_programs": ["atop", "vmtoolsd", "tcpdump", "ostinato", "drone"],
+    "server_programs": ["apache2", "vsftpd", "mysqld", "node-red"],
+    "feature_sources": ["process", "disk"],
+    "excluded_sources": {"memory": "about 24% of rows use a shifted column layout with unit suffixes removed; values inconsistent across rows"},
+    "volume_features": ["p_rows", "d_rows"],
+    "dropped_features": {"n_recorders": "distinct atop processes per minute; does not count machines and tracks the labels"},
+    "feature_sets": {"resource": "all window features except volume_features (main set)",
+                     "with_volume": "resource + volume_features (shortcut ablation)"}
   }
 }
