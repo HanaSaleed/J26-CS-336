@@ -1,0 +1,17 @@
+,busy_pr_auc,all_pr_auc,busy_recall_at_1pct_fpr,cv_time_s,size_kb
+Random Forest | resource,0.583,0.577,0.035,45.5,19425.5
+Extra Trees | resource,0.555,0.552,0.007,50.9,55640.3
+LightGBM | resource,0.606,0.592,0.018,13.3,353.5
+AdaBoost | resource,0.585,0.578,0.022,283.9,182.6
+Isolation Forest (busy normals) | resource,0.526,0.239,0.002,3.2,1620.2
+Isolation Forest (all normals) | resource,0.522,0.383,0.003,5.2,1261.0
+One-Class SVM (busy normals) | resource,0.441,0.104,0.005,2.1,238.3
+One-Class SVM (all normals) | resource,0.544,0.354,0.008,57.5,1350.2
+Random Forest | with_volume,0.612,0.607,0.057,54.4,17281.1
+Extra Trees | with_volume,0.589,0.587,0.01,53.8,50809.7
+LightGBM | with_volume,0.669,0.665,0.075,12.8,352.9
+AdaBoost | with_volume,0.666,0.662,0.071,286.5,188.8
+Isolation Forest (busy normals) | with_volume,0.52,0.221,0.003,3.4,1638.1
+Isolation Forest (all normals) | with_volume,0.533,0.397,0.004,4.6,1285.3
+One-Class SVM (busy normals) | with_volume,0.437,0.101,0.005,2.1,240.3
+One-Class SVM (all normals) | with_volume,0.544,0.355,0.008,57.2,1372.7

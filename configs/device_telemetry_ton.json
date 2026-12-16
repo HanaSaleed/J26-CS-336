@@ -46,7 +46,9 @@
       "tie_break": ["recall at 1% FPR on busy-period normals", "model size", "training time"],
       "tie_margin_pr_auc": 0.01,
       "select": "best supervised + best unsupervised; then compare their combination against the best single model",
-      "test_block_used_for_selection": false
+      "test_block_used_for_selection": false,
+      "combinations_to_test": ["LightGBM + best unsupervised", "LightGBM + AdaBoost", "LightGBM + AdaBoost + best unsupervised"],
+      "extra_model_rule": "keep a third model only if it improves busy PR-AUC by > tie_margin_pr_auc AND improves recall at the chosen FPR budget; otherwise keep 2"
     }
   }
 }
