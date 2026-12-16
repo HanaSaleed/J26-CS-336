@@ -1,0 +1,5 @@
+,busy_pr_auc,recall_at_1%_fpr,recall_at_5%_fpr,recall_at_10%_fpr
+LightGBM alone,0.591,0.015,0.095,0.205
+LightGBM + OCSVM,0.577,0.023,0.075,0.165
+LightGBM + AdaBoost,0.596,0.028,0.105,0.209
+LightGBM + AdaBoost + OCSVM,0.576,0.019,0.077,0.187

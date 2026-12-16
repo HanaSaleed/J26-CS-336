@@ -1,0 +1,10 @@
+model,recall_at_0.2%_fpr,recall_at_1.0%_fpr,recall_at_5.0%_fpr,recall_at_10.0%_fpr,recall_at_20.0%_fpr
+Random Forest | resource,0.017,0.035,0.096,0.186,0.361
+Extra Trees | resource,0.001,0.007,0.068,0.149,0.317
+LightGBM | resource,0.003,0.018,0.107,0.21,0.402
+AdaBoost | resource,0.004,0.022,0.096,0.188,0.356
+Isolation Forest (busy normals) | resource,0.0,0.002,0.022,0.139,0.321
+Isolation Forest (all normals) | resource,0.0,0.003,0.03,0.097,0.273
+One-Class SVM (busy normals) | resource,0.0,0.005,0.059,0.136,0.256
+One-Class SVM (all normals) | resource,0.0,0.008,0.081,0.156,0.356
+LightGBM | with_volume,0.042,0.075,0.179,0.278,0.467

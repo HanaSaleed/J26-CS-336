@@ -24,7 +24,7 @@
     "feature_sets": {"resource": "all window features except volume_features (main set)",
                      "with_volume": "resource + volume_features (shortcut ablation)"}
   },
-   "training": {
+  "training": {
     "cv_design": "one attack episode per fold (episodes = attack stretches separated by attack-free gaps >= episode_gap_s); idle days before the first attack assigned to folds round-robin",
     "episode_gap_s": 7200,
     "min_episode_attack_windows": 60,
@@ -48,7 +48,13 @@
       "select": "best supervised + best unsupervised; then compare their combination against the best single model",
       "test_block_used_for_selection": false,
       "combinations_to_test": ["LightGBM + best unsupervised", "LightGBM + AdaBoost", "LightGBM + AdaBoost + best unsupervised"],
-      "extra_model_rule": "keep a third model only if it improves busy PR-AUC by > tie_margin_pr_auc AND improves recall at the chosen FPR budget; otherwise keep 2"
-    }
+      "extra_model_rule": "keep a third model only if it improves busy PR-AUC by > tie_margin_pr_auc AND improves recall at the chosen FPR budget; otherwise keep 2",
+      "selected_supervised": "LightGBM (busy PR-AUC 0.606, resource set)",
+      "selected_unsupervised": "One-Class SVM trained on all train normals (busy PR-AUC 0.544, resource set)"
+    },
+    "output_mode": "score passed to the fusion engine (supporting signal); no stand-alone analyst threshold",
+    "nominal_alert_fpr": 0.05,
+    "report_recall_at_fpr": [0.01, 0.05, 0.10],
+    "budget_reason": "out-of-fold recall at <= 1% busy FPR was ~2% for the best resource-only model (about twice random at every budget), so a strict analyst threshold is not meaningful for Branch B"
   }
 }
