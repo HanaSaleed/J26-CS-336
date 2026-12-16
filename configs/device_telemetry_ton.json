@@ -23,5 +23,30 @@
     "dropped_features": {"n_recorders": "distinct atop processes per minute; does not count machines and tracks the labels"},
     "feature_sets": {"resource": "all window features except volume_features (main set)",
                      "with_volume": "resource + volume_features (shortcut ablation)"}
+  },
+   "training": {
+    "cv_design": "one attack episode per fold (episodes = attack stretches separated by attack-free gaps >= episode_gap_s); idle days before the first attack assigned to folds round-robin",
+    "episode_gap_s": 7200,
+    "min_episode_attack_windows": 60,
+    "n_folds": 5,
+    "busy_period_utc": ["2019-04-23 00:00:00", "2019-04-28 00:00:00"],
+    "dev_eval_subset": "report on busy period (primary) and on all train windows",
+    "threshold_normals": "busy-period normal windows only",
+    "unsupervised_train_normals": "busy-period normal windows (compare with all train normals)",
+    "missing_fill": 0,
+    "random_state": 42,
+    "screening": {
+      "supervised_candidates": ["Random Forest", "Extra Trees", "LightGBM", "AdaBoost"],
+      "unsupervised_candidates": ["Isolation Forest", "One-Class SVM"],
+      "feature_sets": ["resource", "with_volume"],
+      "same_folds_for_all": true,
+      "screening_fpr_budget": 0.01,
+      "selection_feature_set": "resource",
+      "primary_metric": "PR-AUC on busy-period windows (out-of-fold)",
+      "tie_break": ["recall at 1% FPR on busy-period normals", "model size", "training time"],
+      "tie_margin_pr_auc": 0.01,
+      "select": "best supervised + best unsupervised; then compare their combination against the best single model",
+      "test_block_used_for_selection": false
+    }
   }
 }
