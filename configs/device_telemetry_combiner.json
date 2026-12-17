@@ -1,0 +1,16 @@
+{
+  "component": "device telemetry (host-based)",
+  "unit": "60 s window per device",
+  "verdict_rule": "alert if any Branch A process score >= 0.6638; elevated if no alert but a Branch A novelty flag; else normal. Branch B never sets the verdict.",
+  "priority_rule": "critical = alert + device on watch; high = alert, or novelty + watch; medium = novelty; review = no Branch A finding, device on watch and minute in today's top 1% by Branch B score; low = otherwise",
+  "watch_threshold": 0.10,
+  "watch_threshold_basis": "share of unusual resource minutes so far today; above the highest daily share on known-normal baseline days (9.4%); exploratory",
+  "review_percentile": 0.99,
+  "branch_b_fields": [
+    "resource_context: frozen hourly baseline from known-normal busy minutes; levels from known-normal 95th/99th percentiles of n_unusual_features",
+    "day_context: share of unusual minutes so far today (exploratory indicator)",
+    "triage: frozen v1 score, rank and percentile so far today"
+  ],
+  "tactic": "not predicted by the binary Branch A detector",
+  "evaluation": "branches evaluated separately on their own datasets; the combined record and priority logic are demonstrated on a constructed timeline, not evaluated (no dataset records both telemetry types)"
+}
