@@ -1,0 +1,58 @@
+{
+  "version": "v2",
+  "branch": "B (TON_IoT Linux, resource telemetry, relative to 6 h baseline)",
+  "development_blocks": [
+    "train",
+    "test"
+  ],
+  "feature_set": "rel360_only",
+  "features": [
+    "p_cpu_mean_rel360",
+    "p_cpu_max_rel360",
+    "p_cpu_std_rel360",
+    "p_mean_TRUN_rel360",
+    "p_mean_TSLPI_rel360",
+    "p_mean_TSLPU_rel360",
+    "p_share_st_running_rel360",
+    "p_share_st_disk_wait_rel360",
+    "p_share_st_zombie_rel360",
+    "p_share_st_exited_rel360",
+    "p_share_is_new_rel360",
+    "p_share_bad_exit_rel360",
+    "p_share_is_server_rel360",
+    "d_mean_RDDSK_rel360",
+    "d_mean_WRDSK_rel360",
+    "d_mean_WCANCL_rel360",
+    "d_mean_DSK_rel360",
+    "d_max_RDDSK_rel360",
+    "d_max_WRDSK_rel360",
+    "d_max_WCANCL_rel360",
+    "d_max_DSK_rel360",
+    "d_share_does_read_rel360",
+    "d_share_does_write_rel360"
+  ],
+  "missing_fill": 0,
+  "relative_window_min": 360,
+  "detector": {
+    "model": "Random Forest",
+    "params": {
+      "n_estimators": 300,
+      "min_samples_leaf": 3,
+      "random_state": 42
+    },
+    "file": "models/device_telemetry/ton_v2/random_forest.joblib",
+    "alert_threshold": 0.575046903036577,
+    "alert_basis": "95th percentile of out-of-fold busy-normal scores (5% FPR)",
+    "percentile_reference": "models/device_telemetry/ton_v2/rf_busy_normal_ref.npy"
+  },
+  "novelty": {
+    "model": "One-Class SVM (signed log + scaling, nu=0.05), trained on all development normals",
+    "file": "models/device_telemetry/ton_v2/ocsvm.joblib",
+    "score": "-score_samples (higher = more unusual)",
+    "flag_threshold": -22.581929030647277,
+    "flag_basis": "95th percentile of out-of-fold busy-normal scores (5% FPR)",
+    "percentile_reference": "models/device_telemetry/ton_v2/ocsvm_busy_normal_ref.npy"
+  },
+  "combination_result": "no combination kept; One-Class SVM is a separate novelty flag",
+  "frozen_before_demo_evaluation": true
+}
