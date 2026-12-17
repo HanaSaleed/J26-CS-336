@@ -1,0 +1,4 @@
+budget_dev_fpr,v2_recall,v2_fpr_attack_day_normals,v2_fpr_normal_days
+0.01,0.0,0.0358,0.0018
+0.05,0.0,0.1801,0.0055
+0.1,0.003,0.3218,0.0098

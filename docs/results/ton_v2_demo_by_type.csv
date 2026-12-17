@@ -1,0 +1,7 @@
+type,minutes,v2_recall,v1_recall,v2_novelty
+ddos,279,0.0,0.004,0.014
+dos,22,0.0,0.0,0.227
+mitm,26,0.0,0.0,0.0
+password,325,0.0,0.012,0.025
+scanning,1,0.0,0.0,0.0
+xss,4,0.0,0.0,0.25

@@ -1,0 +1,5 @@
+day,k,attack_periods_that_day,periods_covered_by_top_k,largest_period_share_of_top_k
+2019-04-28,30,8,3,0.5
+2019-04-28,60,8,3,0.567
+2019-04-29,30,16,1,1.0
+2019-04-29,60,16,1,0.95

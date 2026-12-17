@@ -29,3 +29,4 @@ mlruns/
 
 # results tables are small and part of the research record
 !docs/results/*.csv
+models/

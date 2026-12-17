@@ -78,7 +78,14 @@
     "stage2_unsupervised": "One-Class SVM, all normals (0.276 vs Isolation Forest busy normals 0.274, within margin; tie-break recall at 1% FPR 0.014 vs 0.010); near chance, used as low-weight novelty indicator",
     "combinations_to_test": ["Random Forest + One-Class SVM", "Random Forest + LightGBM", "Random Forest + LightGBM + One-Class SVM"],
     "extra_model_rule": "a combination replaces Random Forest alone only if busy PR-AUC improves by > 0.01 AND recall at 5% busy FPR improves",
-        "combination_result": "no combination kept (RF+LightGBM +0.005 busy PR-AUC < 0.01; One-Class SVM combinations worse); Random Forest alone, One-Class SVM as separate novelty flag",
-            "demo_evaluation_plan": "score frozen v2 AND frozen v1 once on the demo block (29 Apr attack day; 5-11 May normal days); same reports as the v1 test plus per-day score levels and prediction time"
+    "combination_result": "no combination kept (RF+LightGBM +0.005 busy PR-AUC < 0.01; One-Class SVM combinations worse); Random Forest alone, One-Class SVM as separate novelty flag",
+     "demo_evaluation_plan": "score frozen v2 AND frozen v1 once on the demo block (29 Apr attack day; 5-11 May normal days); same reports as the v1 test plus per-day score levels and prediction time"
+  },
+  "product_role_b": {
+    "triage_rule": "per device-day, list the top K minutes by frozen v1 LightGBM score",
+    "k_values": [30, 60],
+    "model": "frozen v1 (configs/device_telemetry_ton_final.json), unchanged",
+    "evaluation": "precision at K per day on test and demo days, compared with the day's attack share (random)",
+    "note": "post-hoc product analysis of an already-frozen model; no thresholds or features tuned"
   }
 }
