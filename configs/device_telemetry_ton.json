@@ -56,5 +56,27 @@
     "nominal_alert_fpr": 0.05,
     "report_recall_at_fpr": [0.01, 0.05, 0.10],
     "budget_reason": "out-of-fold recall at <= 1% busy FPR was ~2% for the best resource-only model (about twice random at every budget), so a strict analyst threshold is not meaningful for Branch B"
+  },
+    "v2": {
+    "reason": "v1 held-out test showed day-level score shift: on 28 Apr attack median 0.215 vs normal 0.037, but normal-day medians rose to 0.79 on 30 Apr-4 May; a fixed threshold did not transfer across days",
+    "development_blocks": ["train", "test"],
+    "final_evaluation_block": "demo (evaluated once, after freezing; previously unused)",
+    "relative_features": "for each base resource feature: (value - rolling median) / rolling MAD over the PREVIOUS window (past minutes only, min 60 minutes of history, missing filled with 0)",
+    "baseline_window_candidates_min": [360, 1440],
+    "feature_set_candidates": ["v1_resource", "resource+rel360", "resource+rel1440", "rel360_only", "rel1440_only"],
+    "busy_period_utc": [["2019-04-23 00:00:00", "2019-04-29 00:00:00"],
+                        ["2019-04-30 00:00:00", "2019-05-05 00:00:00"]],
+    "cv_design": "attack days (23-28 Apr): episode folds as in v1; attack-free days grouped by day, busy normal days and idle days each spread round-robin across folds",
+    "screening": "stage 1: LightGBM on every feature-set candidate, select the set by busy PR-AUC (tie margin 0.01, then fewer features); stage 2: all six models on the selected set, select by the v1 rule",
+    "alert_rule": "threshold at 5% FPR on out-of-fold busy-normal scores",
+    "novelty_rule": "One-Class SVM flag at 5% FPR on out-of-fold busy-normal scores",
+    "v1_result_kept": "v1 results remain reported unchanged",
+    "stage1_result": "resource+rel360 had the highest busy PR-AUC (0.458 vs 0.443 for rel360_only, margin 0.015 > 0.01); the written rule selected it",
+    "stage1_amendment": "selection amended to rel360_only BEFORE stage 2 and before any use of the demo block: it is the only set whose busy normal days score below attack minutes (worst normal-day median 0.247 vs attack median 0.286; resource+rel360: 0.652 vs 0.396), which is the v1 failure that v2 targets; it also has higher recall at 1/5/10% busy FPR and 23 instead of 115 features",
+    "stage1_selected": "rel360_only",
+    "stage2_supervised": "Random Forest (busy PR-AUC 0.458 vs LightGBM 0.443; margin 0.015 > 0.01, selected by rule; LightGBM equal at 5% FPR and ~170x smaller, reported as trade-off)",
+    "stage2_unsupervised": "One-Class SVM, all normals (0.276 vs Isolation Forest busy normals 0.274, within margin; tie-break recall at 1% FPR 0.014 vs 0.010); near chance, used as low-weight novelty indicator",
+    "combinations_to_test": ["Random Forest + One-Class SVM", "Random Forest + LightGBM", "Random Forest + LightGBM + One-Class SVM"],
+    "extra_model_rule": "a combination replaces Random Forest alone only if busy PR-AUC improves by > 0.01 AND recall at 5% busy FPR improves"
   }
 }

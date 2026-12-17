@@ -1,0 +1,9 @@
+,busy_pr_auc,recall_at_1%_fpr,recall_at_5%_fpr,recall_at_10%_fpr,attack_median,worst_normal_day_median,cv_time_s,size_kb
+Random Forest,0.458,0.07,0.195,0.302,0.335,0.311,30.3,60381.7
+Extra Trees,0.365,0.015,0.117,0.2,0.221,0.218,43.6,51032.5
+LightGBM,0.443,0.059,0.198,0.302,0.286,0.247,8.8,350.8
+AdaBoost,0.423,0.035,0.165,0.276,0.463,0.462,75.6,179.5
+Isolation Forest (busy normals),0.274,0.01,0.06,0.105,0.412,0.439,3.2,2102.4
+Isolation Forest (all normals),0.268,0.01,0.056,0.102,0.44,0.475,4.3,1588.6
+One-Class SVM (busy normals),0.262,0.005,0.013,0.076,-19.094,-17.553,4.5,128.0
+One-Class SVM (all normals),0.276,0.014,0.079,0.131,-42.94,-40.379,38.8,421.3
