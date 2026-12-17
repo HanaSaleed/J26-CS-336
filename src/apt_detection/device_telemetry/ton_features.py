@@ -80,4 +80,10 @@ def build_window_features(tables, cfg):
     feat["block"] = "none"
     for blk, ranges in cfg["split_utc"].items():
         feat.loc[in_ranges(feat.index, ranges), "block"] = blk
+        
     return feat
+import numpy as np
+
+def signed_log(x):
+    """log scaling that keeps the sign (the _d1 features can be negative)."""
+    return np.sign(x) * np.log1p(np.abs(x))
