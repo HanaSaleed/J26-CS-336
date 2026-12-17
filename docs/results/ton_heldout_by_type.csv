@@ -1,0 +1,5 @@
+type,minutes,recall,novelty_rate
+ddos,470,0.0,0.047
+dos,148,0.0,0.054
+password,358,0.006,0.028
+xss,1,0.0,0.0
