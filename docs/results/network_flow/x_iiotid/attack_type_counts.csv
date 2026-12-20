@@ -1,11 +1,20 @@
-class2,count,percent
+class1,count,percent
 Normal,421417,51.34
 RDOS,141261,17.21
-Reconnaissance,127590,15.54
-Weaponization,67260,8.19
-Lateral _movement,31596,3.85
+Scanning_vulnerability,52852,6.44
+Generic_scanning,50277,6.13
+BruteForce,47241,5.76
+MQTT_cloud_broker_subscription,23524,2.87
+Discovering_resources,23148,2.82
 Exfiltration,22134,2.7
-Tampering,5122,0.62
+insider_malcious,17447,2.13
+Modbus_register_reading,5953,0.73
+False_data_injection,5094,0.62
 C&C,2863,0.35
-Exploitation,1133,0.14
+Dictionary,2572,0.31
+TCP Relay,2119,0.26
+fuzzing,1313,0.16
+Reverse_shell,1016,0.12
 crypto-ransomware,458,0.06
+MitM,117,0.01
+Fake_notification,28,0.0

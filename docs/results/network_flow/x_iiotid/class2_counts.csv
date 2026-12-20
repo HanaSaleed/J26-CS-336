@@ -1,0 +1,11 @@
+class2,count,percent
+Normal,421417,51.34
+RDOS,141261,17.21
+Reconnaissance,127590,15.54
+Weaponization,67260,8.19
+Lateral _movement,31596,3.85
+Exfiltration,22134,2.7
+Tampering,5122,0.62
+C&C,2863,0.35
+Exploitation,1133,0.14
+crypto-ransomware,458,0.06

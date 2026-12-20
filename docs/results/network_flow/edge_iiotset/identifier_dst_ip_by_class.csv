@@ -1,0 +1,16 @@
+Attack_type,rows,usable,usable_percent
+MITM,1214,0,0.0
+DDoS_UDP,14498,1402,9.7
+Normal,24301,20111,82.8
+Fingerprinting,1001,869,86.8
+Port_Scanning,10071,8992,89.3
+Ransomware,10925,9886,90.5
+XSS,10052,9702,96.5
+Backdoor,10195,9917,97.3
+SQL_injection,10311,10297,99.9
+Uploading,10269,10261,99.9
+Vulnerability_scanner,10076,10062,99.9
+Password,9989,9976,99.9
+DDoS_ICMP,14090,14090,100.0
+DDoS_HTTP,10561,10560,100.0
+DDoS_TCP,10247,10247,100.0
