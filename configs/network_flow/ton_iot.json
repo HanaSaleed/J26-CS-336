@@ -1,0 +1,41 @@
+{
+  "dataset": "ton_iot",
+  "role": "cross-environment validation dataset (proposal, data section), network file only",
+  "raw_path": "../datasets/ton_iot/ton_iot_train_test_network.csv",
+  "raw_path_note": "Relative to the repo root. The dataset stays outside Git.",
+  "label_column": "label",
+  "attack_type_column": "type",
+  "label_note": "Confirmed in notebook 01: label is 0/1 and type is the attack type (10 values). This file has no timestamp column.",
+  "name_hints": {
+    "label": [
+      "label",
+      "class",
+      "attack",
+      "type",
+      "malicious"
+    ],
+    "identifier_time": [
+      "ts",
+      "time",
+      "date",
+      "stamp",
+      "timestamp"
+    ],
+    "identifier_ip": [
+      "ip",
+      "host",
+      "addr"
+    ]
+  },
+  "drop_candidates": [],
+  "drop_note": "Filled after the inspection notebook, once I have read the identifier and text columns.",
+  "seed": 42,
+  "outputs": {
+    "class_counts": "docs/results/network_flow/ton_iot/class_counts.csv",
+    "attack_type_counts": "docs/results/network_flow/ton_iot/attack_type_counts.csv",
+    "column_summary": "docs/results/network_flow/ton_iot/column_summary.csv",
+    "column_roles": "docs/results/network_flow/ton_iot/column_roles.csv",
+    "data_quality": "docs/results/network_flow/ton_iot/data_quality.csv",
+    "figure_class_distribution": "docs/figures/network_flow/ton_iot/class_distribution.png"
+  }
+}

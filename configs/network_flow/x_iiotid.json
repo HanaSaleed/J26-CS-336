@@ -1,0 +1,45 @@
+{
+  "dataset": "x_iiotid",
+  "role": "secondary validation dataset (proposal, data section)",
+  "raw_path": "../datasets/x_iiotid/X-IIoTID dataset.csv",
+  "raw_path_note": "Relative to the repo root. The dataset stays outside Git.",
+  "label_column": "class3",
+  "attack_type_column": "class1",
+  "label_note": "From the inspection: class3 is the binary label (Normal or Attack), class1 is the attack type (19 values) and class2 is the attack stage (10 values, for example Reconnaissance, Lateral movement, Exfiltration).",
+  "name_hints": {
+    "label": [
+      "label",
+      "class",
+      "attack",
+      "type",
+      "malicious"
+    ],
+    "identifier_time": [
+      "ts",
+      "time",
+      "date",
+      "stamp",
+      "timestamp"
+    ],
+    "identifier_ip": [
+      "ip",
+      "host",
+      "addr"
+    ]
+  },
+  "drop_candidates": [],
+  "drop_note": "Filled after the inspection notebook, once I have read the identifier and text columns.",
+  "seed": 42,
+  "outputs": {
+    "class_counts": "docs/results/network_flow/x_iiotid/class_counts.csv",
+    "attack_type_counts": "docs/results/network_flow/x_iiotid/attack_type_counts.csv",
+    "column_summary": "docs/results/network_flow/x_iiotid/column_summary.csv",
+    "column_roles": "docs/results/network_flow/x_iiotid/column_roles.csv",
+    "data_quality": "docs/results/network_flow/x_iiotid/data_quality.csv",
+    "figure_class_distribution": "docs/figures/network_flow/x_iiotid/class_distribution.png"
+  },
+  "extra_label_columns": [
+    "class2"
+  ],
+  "column_groups_note": "The file also has host-level columns (CPU and memory averages, OSSEC alerts, login and file activity). They are not network flow. The alert columns (anomaly_alert, OSSEC_alert, OSSEC_alert_level) can leak the answer. Decided in the cleaning notebook."
+}

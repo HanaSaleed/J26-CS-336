@@ -1,0 +1,11 @@
+type,count,percent
+normal,50000,23.69
+backdoor,20000,9.48
+ddos,20000,9.48
+dos,20000,9.48
+injection,20000,9.48
+password,20000,9.48
+ransomware,20000,9.48
+scanning,20000,9.48
+xss,20000,9.48
+mitm,1043,0.49

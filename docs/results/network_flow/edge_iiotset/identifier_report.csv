@@ -1,0 +1,4 @@
+role,column,rows,placeholder_rows,usable_rows,usable_percent,distinct_usable
+time,frame.time,157800,873,142095,90.05,142094
+src_ip,ip.src_host,157800,7991,149809,94.94,19089
+dst_ip,ip.dst_host,157800,21428,136372,86.42,8082

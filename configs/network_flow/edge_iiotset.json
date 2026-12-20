@@ -96,5 +96,11 @@
     "column_summary": "docs/results/network_flow/edge_iiotset/column_summary.csv",
     "feature_availability": "docs/results/network_flow/edge_iiotset/feature_availability.csv",
     "figure_class_distribution": "docs/figures/network_flow/edge_iiotset/class_distribution.png"
-  }
+  },
+  "identifier_columns": {
+    "time": "frame.time",
+    "src_ip": "ip.src_host",
+    "dst_ip": "ip.dst_host"
+  },
+  "identifier_note": "Used only to check whether flows or time windows can be built. They are never given to a model."
 }

@@ -6,6 +6,7 @@ Notebooks stay thin: they call these functions and show the output.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -115,4 +116,96 @@ def feature_availability(df: pd.DataFrame, config: dict) -> pd.DataFrame:
                      "dropped_columns": ", ".join(c for c in in_file if c in dropped),
                      "not_in_file": ", ".join(c for c in need if c not in df.columns),
                      "note": spec.get("note", "")})
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- step 2: identifier check
+_IPV4 = r"^(?:\d{1,3}\.){3}\d{1,3}$"
+
+
+def value_shapes(series: pd.Series, top: int = 8) -> pd.DataFrame:
+    """Most common 'shapes' of a text column (digits -> 9, letters -> a).
+
+    Shows quickly whether a column holds real values (an IP, a timestamp) or placeholders such as 0.0.
+    """
+    shape = (series.astype(str).str.replace(r"\d", "9", regex=True)
+             .str.replace(r"[A-Za-z]", "a", regex=True).str.slice(0, 40))
+    vc = shape.value_counts().head(top)
+    return pd.DataFrame({"shape": vc.index, "rows": vc.values, "percent": (vc.values / len(series) * 100).round(2)})
+
+
+def identifier_report(df: pd.DataFrame, config: dict) -> pd.DataFrame:
+    """For time, source IP and destination IP: how many rows hold a usable value?"""
+    ids = config["identifier_columns"]
+    rows = []
+    for role, col in ids.items():
+        s = df[col].astype(str)
+        placeholder = s.isin(["0", "0.0", "nan", ""])
+        if role == "time":
+            usable = pd.to_datetime(s, errors="coerce", format="mixed").notna() & ~placeholder
+        else:
+            usable = s.str.match(_IPV4) & ~placeholder
+        rows.append({"role": role, "column": col, "rows": len(s),
+                     "placeholder_rows": int(placeholder.sum()),
+                     "usable_rows": int(usable.sum()),
+                     "usable_percent": round(usable.mean() * 100, 2),
+                     "distinct_usable": int(s[usable].nunique())})
+    return pd.DataFrame(rows)
+
+
+def usable_by_class(df: pd.DataFrame, column: str, type_column: str) -> pd.DataFrame:
+    """Share of rows with a real IP address, for each attack type."""
+    s = df[column].astype(str)
+    ok = s.str.match(_IPV4) & ~s.isin(["0", "0.0"])
+    out = ok.groupby(df[type_column]).agg(rows="size", usable="sum")
+    out["usable_percent"] = (out["usable"] / out["rows"] * 100).round(1)
+    return out.sort_values("usable_percent")
+
+
+def pair_stats(df: pd.DataFrame, config: dict) -> pd.Series:
+    """How many rows share the same source and destination pair (a rough flow)?"""
+    ids = config["identifier_columns"]
+    a, b = df[ids["src_ip"]].astype(str), df[ids["dst_ip"]].astype(str)
+    ok = a.str.match(_IPV4) & b.str.match(_IPV4)
+    sizes = df[ok].groupby([a[ok], b[ok]]).size()
+    d = sizes.describe().round(1)
+    d["rows_with_both_ips"] = int(ok.sum())
+    d["pairs"] = int(len(sizes))
+    return d
+
+
+# ---------------------------------------------------------------- generic inspect helpers
+def find_columns(df: pd.DataFrame, patterns: list[str]) -> list[str]:
+    """Columns whose name contains any of the given words (case-insensitive)."""
+    pats = [p.lower() for p in patterns]
+    return [c for c in df.columns if any(p in c.lower() for p in pats)]
+
+
+_MEASURE_WORDS = {"avg", "std", "bytes", "pkts", "packets", "packet", "ratio", "len", "rate", "size", "body"}
+
+
+def _tokens(name: str) -> list[str]:
+    return [w for w in re.split(r"[^a-z0-9]+", name.lower()) if w]
+
+
+def column_roles(df: pd.DataFrame, config: dict) -> pd.DataFrame:
+    """Guess the role of each column from its name: identifier, label or other.
+
+    The name is split into words (for example Scr_ip_bytes -> scr, ip, bytes) and a word must match a hint exactly.
+    Columns that also contain a measure word (bytes, pkts, ratio, avg ...) are treated as measurements, not identifiers.
+    This is only a hint for the first inspection. I confirm every guess by reading the values.
+    """
+    hints = config.get("name_hints", {})
+    rows = []
+    for c in df.columns:
+        toks = _tokens(c)
+        is_measure = any(w in _MEASURE_WORDS for w in toks)
+        role = "other"
+        for name, words in hints.items():
+            words = [w.lower() for w in words]
+            hit = any(tok == w or (name == "label" and w in ("class", "label") and tok.startswith(w)) for tok in toks for w in words)
+            if hit and (name == "label" or not is_measure):
+                role = name
+                break
+        rows.append({"column": c, "guessed_role": role})
     return pd.DataFrame(rows)
