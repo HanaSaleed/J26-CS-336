@@ -24,3 +24,27 @@ def plot_class_distribution(counts, label_col: str, title: str, save_as: str | P
         Path(save_as).parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_as, dpi=130)
     return fig
+
+
+def plot_split_distribution(summary, parts: list[str], title: str, save_as: str | Path | None = None):
+    """Stacked horizontal bars: for every class, how many rows went to train, test and validate."""
+    colours = {"train": BLUE, "test": "#E0A030", "validate": GREY}
+    summary = summary.sort_values("total")
+    fig, ax = plt.subplots(figsize=(9, 0.42 * len(summary) + 1.8))
+    left = None
+    for name in parts:
+        vals = summary[name].to_numpy()
+        base = left if left is not None else 0 * vals
+        ax.barh(summary.index.astype(str), vals, left=base, color=colours.get(name, GREY), label=name)
+        left = base + vals
+    for y, total in enumerate(summary["total"]):
+        ax.text(total, y, f" {total:,}", va="center", fontsize=8)
+    ax.set_xlabel("number of rows after cleaning")
+    ax.set_title(title)
+    ax.legend(loc="lower right")
+    ax.margins(x=0.12)
+    fig.tight_layout()
+    if save_as:
+        Path(save_as).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(save_as, dpi=130)
+    return fig

@@ -1,0 +1,9 @@
+,10 s,60 s,300 s
+window_seconds,10.0,60.0,300.0
+rows_used,820383.0,820383.0,820383.0
+groups,180016.0,68020.0,18566.0
+median_rows_per_group,2.0,3.0,11.0
+max_rows_per_group,5628.0,9211.0,30712.0
+rows_in_groups_of_5_or_more_percent,68.1,89.7,98.4
+median_distinct_destinations,1.0,1.0,1.0
+max_distinct_destinations,6.0,8.0,10.0

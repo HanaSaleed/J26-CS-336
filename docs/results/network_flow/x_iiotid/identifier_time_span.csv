@@ -1,0 +1,8 @@
+,value
+rows_with_time,820383
+first,2019-05-09 09:39:16
+last,2020-03-07 08:30:03
+days,302.95
+distinct_seconds,218988
+median_rows_per_second,1.0
+max_rows_per_second,5631

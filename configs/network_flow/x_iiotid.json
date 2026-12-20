@@ -41,5 +41,18 @@
   "extra_label_columns": [
     "class2"
   ],
-  "column_groups_note": "The file also has host-level columns (CPU and memory averages, OSSEC alerts, login and file activity). They are not network flow. The alert columns (anomaly_alert, OSSEC_alert, OSSEC_alert_level) can leak the answer. Decided in the cleaning notebook."
+  "column_groups_note": "The file also has host-level columns (CPU and memory averages, OSSEC alerts, login and file activity). They are not network flow. The alert columns (anomaly_alert, OSSEC_alert, OSSEC_alert_level) can leak the answer. Decided in the cleaning notebook.",
+  "identifier_columns": {
+    "time": "Timestamp",
+    "date": "Date",
+    "src_ip": "Scr_IP",
+    "dst_ip": "Des_IP"
+  },
+  "identifier_note": "Timestamp is a Unix time in seconds (stored as text). Date is a day text such as 9/01/2020. Both have missing values (Date 331, Timestamp 297).",
+  "allow_ipv6": true,
+  "balance_train": {
+    "needed": false,
+    "reason": "Normal is already 51.34% and attacks are 48.66% of the rows, so no extra normal rows are needed.",
+    "normal_percent_in_file": 51.34
+  }
 }

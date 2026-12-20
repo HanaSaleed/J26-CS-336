@@ -1,0 +1,13 @@
+column,reason,in_file
+ip.src_host,"identifier, time or payload text (config drop list)",True
+ip.dst_host,"identifier, time or payload text (config drop list)",True
+frame.time,"identifier, time or payload text (config drop list)",True
+tcp.options,"identifier, time or payload text (config drop list)",True
+tcp.payload,"identifier, time or payload text (config drop list)",True
+http.file_data,"identifier, time or payload text (config drop list)",True
+http.request.full_uri,"identifier, time or payload text (config drop list)",True
+http.request.uri.query,"identifier, time or payload text (config drop list)",True
+mqtt.msg,"identifier, time or payload text (config drop list)",True
+dns.qry.name,reviewed: identifier of the DNS query (many distinct values),True
+arp.dst.proto_ipv4,IP address column,True
+arp.src.proto_ipv4,IP address column,True

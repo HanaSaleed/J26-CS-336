@@ -1,0 +1,18 @@
+,train,test,validate,max_difference
+Normal,15.85,15.85,15.85,0.0
+DDoS_UDP,9.52,9.52,9.51,0.0
+DDoS_ICMP,8.6,8.6,8.6,0.0
+DDoS_HTTP,6.93,6.93,6.93,0.0
+SQL_injection,6.75,6.75,6.75,0.0
+DDoS_TCP,6.73,6.72,6.73,0.0
+Uploading,6.72,6.72,6.72,0.0
+Vulnerability_scanner,6.6,6.6,6.61,0.0
+Password,6.55,6.55,6.55,0.0
+Backdoor,6.48,6.48,6.48,0.0
+Ransomware,6.36,6.36,6.36,0.0
+XSS,6.27,6.27,6.27,0.0
+Port_Scanning,5.86,5.85,5.85,0.0
+Fingerprinting,0.56,0.56,0.56,0.0
+MITM,0.24,0.24,0.23,0.0
+ALL normal,15.85,15.85,15.85,0.0
+ALL attacks,84.15,84.15,84.15,0.0

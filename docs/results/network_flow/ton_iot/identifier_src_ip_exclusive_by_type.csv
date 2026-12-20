@@ -1,0 +1,11 @@
+cls,rows,distinct_ips,exclusive_rows,exclusive_percent
+normal,50000,40,17612,35.2
+dos,20000,4,692,3.5
+xss,20000,2,631,3.2
+ransomware,20000,5,14,0.1
+ddos,20000,4,10,0.0
+backdoor,20000,3,0,0.0
+mitm,1043,6,0,0.0
+injection,20000,3,1,0.0
+password,20000,2,0,0.0
+scanning,20000,4,0,0.0

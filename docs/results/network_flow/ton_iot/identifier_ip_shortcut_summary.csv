@@ -1,0 +1,5 @@
+ip_column,classes_by,distinct_ips,rows_checked,rows_with_exclusive_ip,exclusive_percent
+src_ip,binary label (label),51,211043,94009,44.5
+src_ip,attack type (type),51,211043,18960,9.0
+dst_ip,binary label (label),753,211043,71306,33.8
+dst_ip,attack type (type),753,211043,30626,14.5

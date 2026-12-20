@@ -1,0 +1,3 @@
+role,column,rows,placeholder_rows,usable_rows,usable_percent,distinct_usable
+src_ip,src_ip,211043,0,211043,100.0,51
+dst_ip,dst_ip,211043,0,211043,100.0,753

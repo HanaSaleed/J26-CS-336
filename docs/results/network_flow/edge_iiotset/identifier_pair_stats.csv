@@ -9,3 +9,4 @@ min,1.0
 max,47686.0
 rows_with_both_ips,136372.0
 pairs,25766.0
+largest_pair_percent,35.0

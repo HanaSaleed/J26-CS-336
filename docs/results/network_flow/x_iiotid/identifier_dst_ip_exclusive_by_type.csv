@@ -1,0 +1,20 @@
+cls,rows,distinct_ips,exclusive_rows,exclusive_percent
+Normal,421417,95,128057,30.4
+C&C,2863,2,0,0.0
+BruteForce,47241,1,0,0.0
+Dictionary,2572,1,0,0.0
+Discovering_resources,23148,1,0,0.0
+Fake_notification,28,1,0,0.0
+Exfiltration,22134,1,0,0.0
+Generic_scanning,50277,1,0,0.0
+MQTT_cloud_broker_subscription,23524,1,0,0.0
+MitM,117,1,0,0.0
+False_data_injection,5094,1,0,0.0
+Modbus_register_reading,5953,1,0,0.0
+RDOS,141261,1,0,0.0
+Reverse_shell,1016,2,0,0.0
+Scanning_vulnerability,52852,1,0,0.0
+TCP Relay,2119,2,0,0.0
+crypto-ransomware,304,1,0,0.0
+fuzzing,1313,2,0,0.0
+insider_malcious,17447,1,0,0.0

@@ -6,8 +6,8 @@ File names start with the dataset name, for example `edge_iiotset_class_counts.c
 ## 1. Setup
 (to fill after step 1)
 
-## 2. Development results
+## 2. Test results (each model, on the test part)
 (to fill)
 
-## 3. Final hold-out (run once)
+## 3. Final validation (run once, on the validate part)
 (to fill)

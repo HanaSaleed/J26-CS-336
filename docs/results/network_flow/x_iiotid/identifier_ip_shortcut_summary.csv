@@ -1,0 +1,5 @@
+ip_column,classes_by,distinct_ips,rows_checked,rows_with_exclusive_ip,exclusive_percent
+Scr_IP,binary label (class3),35,820680,583470,71.1
+Scr_IP,attack type (class1),35,820680,427447,52.1
+Des_IP,binary label (class3),95,820680,128057,15.6
+Des_IP,attack type (class1),95,820680,128057,15.6

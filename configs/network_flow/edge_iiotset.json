@@ -95,12 +95,53 @@
     "class_counts": "docs/results/network_flow/edge_iiotset/class_counts.csv",
     "column_summary": "docs/results/network_flow/edge_iiotset/column_summary.csv",
     "feature_availability": "docs/results/network_flow/edge_iiotset/feature_availability.csv",
-    "figure_class_distribution": "docs/figures/network_flow/edge_iiotset/class_distribution.png"
+    "figure_class_distribution": "docs/figures/network_flow/edge_iiotset/class_distribution.png",
+    "cleaning_columns": "docs/results/network_flow/edge_iiotset/cleaning_columns_dropped.csv",
+    "cleaning_numeric": "docs/results/network_flow/edge_iiotset/cleaning_numeric_conversion.csv",
+    "cleaning_duplicates": "docs/results/network_flow/edge_iiotset/cleaning_duplicates_by_class.csv",
+    "split_counts": "docs/results/network_flow/edge_iiotset/split_counts.csv",
+    "cleaning_constant": "docs/results/network_flow/edge_iiotset/cleaning_constant_columns.csv",
+    "figure_split_distribution": "docs/figures/network_flow/edge_iiotset/split_distribution.png",
+    "split_composition": "docs/results/network_flow/edge_iiotset/split_composition.csv"
   },
   "identifier_columns": {
     "time": "frame.time",
     "src_ip": "ip.src_host",
     "dst_ip": "ip.dst_host"
   },
-  "identifier_note": "Used only to check whether flows or time windows can be built. They are never given to a model."
+  "identifier_note": "Used only to check whether flows or time windows can be built. They are never given to a model.",
+  "cleaning": {
+    "drop_after_review": [
+      "dns.qry.name"
+    ],
+    "drop_after_review_reason": "A column with 1,430 different values that names the DNS query is an identifier of the testbed, not behaviour. dns.qry.name.len (8 values) stays.",
+    "drop_ip_like": [
+      "arp.dst.proto_ipv4",
+      "arp.src.proto_ipv4"
+    ],
+    "drop_ip_like_reason": "These two ARP columns hold IP addresses. IP addresses are never model inputs.",
+    "to_numeric": [
+      "tcp.srcport",
+      "dns.qry.name.len"
+    ],
+    "split": {
+      "fractions": {
+        "train": 0.6,
+        "test": 0.2,
+        "validate": 0.2
+      },
+      "stratify_by": "Attack_type",
+      "seed": 42
+    },
+    "interim_dir": "data/interim/network_flow/edge_iiotset",
+    "interim_note": "Cleaned splits are written here. This folder is ignored by Git.",
+    "balance_train": {
+      "needed": true,
+      "stage": "after the split, inside the training part only (notebook 04)",
+      "method": "SMOTE on the encoded training features. Attack rows are never removed.",
+      "target_normal_share": 0.5,
+      "normal_percent_in_file": 15.4,
+      "why_not_before_the_split": "Extra normal rows made before the split put copies or near copies of the same row in train and in validate, and the test score becomes too good. test and validate keep real data only."
+    }
+  }
 }

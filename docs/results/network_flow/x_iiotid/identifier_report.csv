@@ -1,0 +1,5 @@
+role,column,rows,placeholder_rows,usable_rows,usable_percent,distinct_usable
+time,Timestamp,820834,0,820383,99.95,218988
+date,Date,820834,0,820502,99.96,48
+src_ip,Scr_IP,820834,0,820680,99.98,35
+dst_ip,Des_IP,820834,0,820680,99.98,95

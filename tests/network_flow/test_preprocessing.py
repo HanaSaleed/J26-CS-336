@@ -48,3 +48,89 @@ def test_feature_availability_statuses():
 def test_drop_candidates_present_flags_missing_column():
     out = pre.drop_candidates_present(_df(), CFG).set_index("column")
     assert out.loc["frame.time", "in_file"] and not out.loc["dns.qry.name", "in_file"]
+
+
+# ---------------------------------------------------------------- identifier checks
+def _flows():
+    return pd.DataFrame({
+        "Timestamp": ["1578540956", "1578540960", "1578541100", "nan", "1578541101", "1578541102"],
+        "Scr_IP": ["10.0.0.1", "10.0.0.1", "10.0.0.2", "10.0.0.2", "fe80::1:2", "0"],
+        "Des_IP": ["10.0.1.1", "10.0.1.2", "10.0.1.1", "10.0.1.1", "10.0.1.1", "10.0.1.3"],
+        "label": [0, 1, 1, 0, 1, 1],
+        "type": ["Normal", "DDoS", "DDoS", "Normal", "DDoS", "DDoS"],
+    })
+
+
+FLOW_CFG = {
+    "identifier_columns": {"time": "Timestamp", "src_ip": "Scr_IP", "dst_ip": "Des_IP"},
+    "label_column": "label", "attack_type_column": "type", "allow_ipv6": True,
+}
+
+
+def test_identifier_report_reads_epoch_time_and_ipv6():
+    r = pre.identifier_report(_flows(), FLOW_CFG).set_index("role")
+    assert r.loc["time", "usable_rows"] == 5 and r.loc["time", "placeholder_rows"] == 1
+    assert r.loc["src_ip", "usable_rows"] == 5 and r.loc["src_ip", "placeholder_rows"] == 1
+
+
+def test_ip_exclusivity_finds_shortcut_address():
+    out = pre.ip_exclusivity_by_class(_flows(), "Scr_IP", "type", ipv6=True)
+    # 10.0.0.1 and 10.0.0.2 each appear in two classes; only fe80::1:2 (one DDoS row) is exclusive
+    assert out.loc["DDoS", "exclusive_rows"] == 1 and out.loc["Normal", "exclusive_rows"] == 0
+    summary = pre.ip_exclusivity_summary(_flows(), FLOW_CFG)
+    assert set(summary["ip_column"]) == {"Scr_IP", "Des_IP"}
+
+
+def test_window_stats_groups_records_by_source_and_time():
+    out = pre.window_stats(_flows(), FLOW_CFG, seconds=60)
+    assert out["rows_used"] == 4 and out["groups"] >= 2
+
+
+# ---------------------------------------------------------------- cleaning and split
+def _packets(n_per_class=50):
+    rows = []
+    for cls in ("Normal", "DDoS", "MITM"):
+        for i in range(n_per_class):
+            rows.append({"a": i, "b": i % 7, "const": 1, "port": str(1000 + i), "Attack_label": int(cls != "Normal"), "Attack_type": cls})
+    return pd.DataFrame(rows)
+
+
+def test_remove_duplicates_counts_loss_per_class():
+    df = pd.concat([_packets(), _packets().head(10)], ignore_index=True)
+    clean, table = pre.remove_duplicates(df, "Attack_type")
+    assert len(clean) == 150 and table.loc["Normal", "removed"] == 10
+
+
+def test_feature_conflicts_finds_same_features_with_two_types():
+    df = pd.DataFrame({"a": [1, 1, 2], "Attack_label": [0, 1, 0], "Attack_type": ["Normal", "X", "Normal"]})
+    assert pre.feature_conflicts(df, ["Attack_label", "Attack_type"], "Attack_type") == 2
+
+
+def test_stratified_split_keeps_shares_and_never_copies_rows():
+    df = _packets(100)
+    parts = pre.stratified_split(df, "Attack_type", {"train": 0.6, "test": 0.2, "validate": 0.2}, seed=1)
+    assert [len(p) for p in parts.values()] == [180, 60, 60]
+    for p in parts.values():
+        assert p["Attack_type"].value_counts(normalize=True).round(3).eq(round(1 / 3, 3)).all()
+    again = pre.stratified_split(df, "Attack_type", {"train": 0.6, "test": 0.2, "validate": 0.2}, seed=1)
+    assert parts["train"].equals(again["train"])          # the same seed gives the same split
+    assert pd.concat(parts.values()).duplicated().sum() == 0
+
+
+def test_constant_columns_and_numeric_conversion():
+    df = _packets()
+    assert pre.constant_columns(df, ["Attack_label", "Attack_type"]) == ["const"]
+    df.loc[0, "port"] = "0x1f"
+    out, table = pre.to_numeric_columns(df, ["port"])
+    assert out["port"].isna().sum() == 1 and table.loc[0, "new_missing"] == 1
+
+
+def test_split_composition_and_saved_csv_round_trip(tmp_path):
+    df = _packets(100)
+    parts = pre.stratified_split(df, "Attack_type", {"train": 0.6, "test": 0.2, "validate": 0.2}, seed=2)
+    comp = pre.split_composition(parts, "Attack_type")
+    assert comp.loc["ALL normal", "max_difference"] < 0.5 and comp.loc["DDoS", "max_difference"] < 0.5
+    path = tmp_path / "train.csv"
+    parts["train"].to_csv(path, index=False)
+    out = pre.check_saved_csv(path, parts["train"], "Attack_type")
+    assert out["same_shape"] and out["same_columns"] and out["same_class_counts"]
