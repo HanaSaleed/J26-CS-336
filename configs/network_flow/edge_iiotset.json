@@ -102,7 +102,16 @@
     "split_counts": "docs/results/network_flow/edge_iiotset/split_counts.csv",
     "cleaning_constant": "docs/results/network_flow/edge_iiotset/cleaning_constant_columns.csv",
     "figure_split_distribution": "docs/figures/network_flow/edge_iiotset/split_distribution.png",
-    "split_composition": "docs/results/network_flow/edge_iiotset/split_composition.csv"
+    "split_composition": "docs/results/network_flow/edge_iiotset/split_composition.csv",
+    "cleaning_placeholders": "docs/results/network_flow/edge_iiotset/cleaning_text_placeholders.csv",
+    "column_screening": "docs/results/network_flow/edge_iiotset/column_screening_one_column.csv",
+    "required_information_coverage": "docs/results/network_flow/edge_iiotset/required_information_coverage.csv",
+    "required_information_evidence": "docs/results/network_flow/edge_iiotset/required_information_column_evidence.csv",
+    "required_information_spelling": "docs/results/network_flow/edge_iiotset/required_information_spelling_check.csv",
+    "required_information_screening": "docs/results/network_flow/edge_iiotset/required_information_one_column_screening.csv",
+    "required_information_decisions": "docs/results/network_flow/edge_iiotset/required_information_column_decisions.csv",
+    "figure_information_coverage": "docs/figures/network_flow/edge_iiotset/information_coverage.png",
+    "figure_one_column_screening": "docs/figures/network_flow/edge_iiotset/one_column_screening.png"
   },
   "identifier_columns": {
     "time": "frame.time",
@@ -111,17 +120,9 @@
   },
   "identifier_note": "Used only to check whether flows or time windows can be built. They are never given to a model.",
   "cleaning": {
-    "drop_after_review": [
-      "dns.qry.name"
-    ],
     "drop_after_review_reason": "A column with 1,430 different values that names the DNS query is an identifier of the testbed, not behaviour. dns.qry.name.len (8 values) stays.",
-    "drop_ip_like": [
-      "arp.dst.proto_ipv4",
-      "arp.src.proto_ipv4"
-    ],
     "drop_ip_like_reason": "These two ARP columns hold IP addresses. IP addresses are never model inputs.",
     "to_numeric": [
-      "tcp.srcport",
       "dns.qry.name.len"
     ],
     "split": {
@@ -131,7 +132,9 @@
         "validate": 0.2
       },
       "stratify_by": "Attack_type",
-      "seed": 42
+      "seed": 42,
+      "min_rows_for_all_parts": 10,
+      "min_rows_note": "An attack type with fewer distinct rows than this cannot be cut 60 / 20 / 20. It stays in the split but is not required in every part."
     },
     "interim_dir": "data/interim/network_flow/edge_iiotset",
     "interim_note": "Cleaned splits are written here. This folder is ignored by Git.",
@@ -141,7 +144,168 @@
       "method": "SMOTE on the encoded training features. Attack rows are never removed.",
       "target_normal_share": 0.5,
       "normal_percent_in_file": 15.4,
-      "why_not_before_the_split": "Extra normal rows made before the split put copies or near copies of the same row in train and in validate, and the test score becomes too good. test and validate keep real data only."
+      "why_not_before_the_split": "Extra normal rows made before the split put copies or near copies of the same row in train and in validate, and the test score becomes too good. test and validate keep real data only.",
+      "normal_percent_after_cleaning": 23.1
+    },
+    "apt_relevance": {
+      "note": "The columns I keep come from information_map (notebook 03). Every other column is dropped, with a reason below.",
+      "drop": {
+        "identifier, time or payload text (never a model input)": [
+          "ip.src_host",
+          "ip.dst_host",
+          "frame.time",
+          "tcp.options",
+          "tcp.payload",
+          "http.file_data",
+          "http.request.full_uri",
+          "http.request.uri.query",
+          "mqtt.msg",
+          "dns.qry.name",
+          "arp.dst.proto_ipv4",
+          "arp.src.proto_ipv4"
+        ],
+        "checksum: computed from the packet bytes, not behaviour": [
+          "tcp.checksum",
+          "icmp.checksum"
+        ],
+        "raw sequence number, acknowledgement number or counter: a start value chosen by each host": [
+          "tcp.seq",
+          "tcp.ack",
+          "tcp.ack_raw",
+          "icmp.seq_le",
+          "mbtcp.trans_id"
+        ],
+        "time stamp (time is never a model input)": [
+          "icmp.transmit_timestamp"
+        ],
+        "stream index: the number the capture tool gave to the stream": [
+          "udp.stream"
+        ],
+        "source port: chosen by the client's operating system, it behaves like an identifier": [
+          "tcp.srcport"
+        ],
+        "reserved field, no behaviour": [
+          "icmp.unused"
+        ],
+        "constant: one value in the whole file, no information": [
+          "http.tls_port",
+          "dns.qry.type",
+          "dns.retransmit_request_in",
+          "mqtt.msg_decoded_as",
+          "mbtcp.len",
+          "mbtcp.unit_id"
+        ]
+      }
+    },
+    "text_placeholders": {
+      "columns": [
+        "http.request.method",
+        "http.referer",
+        "http.request.version",
+        "mqtt.conack.flags",
+        "mqtt.protoname",
+        "mqtt.topic"
+      ],
+      "values": [
+        "0",
+        "0.0"
+      ],
+      "replace_with": "none",
+      "why": "In the raw file an empty field is written 0 in every Normal row and 0.0 in every attack row (or the other way round). One MQTT column alone gave 100% accuracy on test because of this spelling. I write every empty field the same way."
+    },
+    "one_column_limit_percent": 95
+  },
+  "normal_value": "Normal",
+  "information_map": {
+    "flow_duration": {
+      "columns": [],
+      "note": "One row is one packet, so there is no flow duration."
+    },
+    "packet_byte_counts": {
+      "columns": [
+        "tcp.len",
+        "mqtt.len",
+        "http.content_length",
+        "dns.qry.name.len"
+      ],
+      "note": "Per packet only: the length of the payload of one packet. mbtcp.len (Modbus/TCP length) has one value in the whole file and is dropped."
+    },
+    "packet_size": {
+      "columns": [
+        "tcp.len",
+        "mqtt.len",
+        "http.content_length",
+        "dns.qry.name.len"
+      ],
+      "note": "The length of each packet is the packet size. No maximum, minimum or mean per flow, because there are no flows."
+    },
+    "inter_arrival_time": {
+      "columns": [
+        "udp.time_delta"
+      ],
+      "note": "udp.time_delta exists for UDP packets only. frame.time would give it for all packets, but time is never a model input."
+    },
+    "rate": {
+      "columns": [],
+      "note": "Needs bytes or packets per second of a flow. One row is one packet."
+    },
+    "tcp_flags": {
+      "columns": [
+        "tcp.flags",
+        "tcp.flags.ack",
+        "tcp.connection.syn",
+        "tcp.connection.synack",
+        "tcp.connection.fin",
+        "tcp.connection.rst"
+      ],
+      "note": "SYN, SYN-ACK, FIN and RST of the connection setup and teardown, plus the flag byte."
+    },
+    "connection_state": {
+      "columns": [],
+      "note": "No column tells how the connection ended. Only the flag columns show a trace of it."
+    },
+    "destination_port": {
+      "columns": [
+        "tcp.dstport",
+        "udp.port"
+      ],
+      "note": "Destination port of TCP and the port of UDP packets."
+    },
+    "protocol_application": {
+      "columns": [
+        "arp.opcode",
+        "arp.hw.size",
+        "http.request.method",
+        "http.request.version",
+        "http.referer",
+        "http.response",
+        "dns.qry.qu",
+        "dns.retransmission",
+        "dns.retransmit_request",
+        "mqtt.conack.flags",
+        "mqtt.conflag.cleansess",
+        "mqtt.conflags",
+        "mqtt.hdrflags",
+        "mqtt.msgtype",
+        "mqtt.proto_len",
+        "mqtt.protoname",
+        "mqtt.topic",
+        "mqtt.topic_len",
+        "mqtt.ver"
+      ],
+      "note": "ARP, HTTP, DNS and MQTT fields. The Modbus/TCP fields (mbtcp.len, mbtcp.unit_id) and three other fields have one value in the whole file, so Modbus gives no information in this file."
+    },
+    "byte_direction": {
+      "columns": [],
+      "note": "One row is one packet, so there are no sent and received totals."
+    },
+    "destination_diversity": {
+      "columns": [],
+      "note": "Would need ip.dst_host. Notebook 02 showed it is usable in 86.4% of rows, in 0% of MITM rows and in 9.7% of DDoS_UDP rows, and an address is never a model input."
+    },
+    "periodicity": {
+      "columns": [],
+      "note": "Would need frame.time and the addresses together. The same gaps as above, and time is never a model input."
     }
   }
 }

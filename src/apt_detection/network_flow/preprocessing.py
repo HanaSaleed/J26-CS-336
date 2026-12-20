@@ -323,6 +323,116 @@ def to_numeric_columns(df: pd.DataFrame, columns: list[str]) -> tuple[pd.DataFra
     return out, pd.DataFrame(rows)
 
 
+def column_relevance(columns: list[str], keep: dict[str, list[str]], drop: dict[str, list[str]], labels: list[str]) -> pd.DataFrame:
+    """One row for every column of the file: kept (with the information need it gives), dropped (with the reason) or label.
+
+    A column can give more than one information need (for example the length of a packet is its size and its byte count).
+    Then the needs are joined with "; ". A column that is in none of the lists is "not reviewed". The notebook stops
+    on such a column, so no column is kept or dropped by accident.
+    """
+    decision: dict[str, tuple[str, str]] = {}
+    for group, cols in keep.items():
+        for c in cols:
+            decision[c] = ("keep", group if c not in decision else decision[c][1] + "; " + group)
+    for reason, cols in drop.items():
+        for c in cols:
+            if c in decision:
+                raise ValueError(f"{c} is in the keep list and in the drop list")
+            decision[c] = ("drop", reason)
+    for c in labels:
+        decision[c] = ("label", "label")
+    rows = [{"column": c, "decision": decision.get(c, ("not reviewed", ""))[0], "group_or_reason": decision.get(c, ("", ""))[1]}
+            for c in columns]
+    return pd.DataFrame(rows)
+
+
+def keep_from_map(information_map: dict) -> dict[str, list[str]]:
+    """information_map (need id -> {"columns": [...]}) as a plain need -> columns dictionary, empty needs left out."""
+    return {need: spec["columns"] for need, spec in information_map.items() if spec.get("columns")}
+
+
+def normalise_placeholders(df: pd.DataFrame, columns: list[str], values: list[str], replace_with: str = "none") -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Write every "no value" spelling (for example 0 and 0.0) the same way, and count how many rows changed per class.
+
+    The same empty field can be written in different ways by different capture tools. If the spelling follows the class,
+    a model can read the class from the spelling instead of from the behaviour.
+    """
+    out = df.copy()
+    rows = []
+    for c in columns:
+        s = out[c].astype("string").str.strip()
+        empty = s.isin(values) | s.isna()
+        rows.append({"column": c, "spellings": ", ".join(sorted(s[s.isin(values)].dropna().unique())),
+                     "rows_changed": int(empty.sum()), "share_percent": round(float(empty.mean() * 100), 2)})
+        out[c] = s.mask(empty, replace_with).astype(object)
+    return out, pd.DataFrame(rows)
+
+
+def screen_single_columns(train: pd.DataFrame, test: pd.DataFrame, class_column: str, normal_value: str = "Normal",
+                          skip: list[str] | None = None, max_bins: int = 40) -> tuple[pd.DataFrame, float]:
+    """How well does ONE column alone tell attack from normal? Learned on train, scored on test.
+
+    Numbers are cut into bins, every bin votes for the majority class of train. A column that reaches almost 100%
+    on its own is a shortcut: the model would read the answer from one field and learn no behaviour.
+    Returns the table (best column first) and the accuracy of always saying the bigger class.
+    """
+    y_tr = (train[class_column] != normal_value).astype(int).to_numpy()
+    y_te = (test[class_column] != normal_value).astype(int).to_numpy()
+    baseline = float(max(y_te.mean(), 1 - y_te.mean()) * 100)
+    skip = set(skip or []) | {class_column}
+    rows = []
+    for c in train.columns:
+        if c in skip:
+            continue
+        a, b = train[c], test[c]
+        if pd.api.types.is_numeric_dtype(a) and a.nunique() > 30:
+            num = pd.to_numeric(a, errors="coerce")
+            edges = np.unique(np.nanquantile(num, np.linspace(0, 1, max_bins + 1)))
+            ka = pd.Series(np.digitize(num, edges), index=a.index).astype(str).where(num.notna(), "missing")
+            nb = pd.to_numeric(b, errors="coerce")
+            kb = pd.Series(np.digitize(nb, edges), index=b.index).astype(str).where(nb.notna(), "missing")
+        else:
+            ka, kb = a.astype(str), b.astype(str)
+        vote = pd.Series(y_tr).groupby(ka.to_numpy()).mean()
+        pred = kb.map(vote).fillna(y_tr.mean()).to_numpy() > 0.5
+        rows.append({"column": c, "unique_values": int(a.nunique()), "alone_accuracy_percent": round(float((pred == y_te).mean() * 100), 1)})
+    table = pd.DataFrame(rows).sort_values("alone_accuracy_percent", ascending=False).reset_index(drop=True)
+    return table, round(baseline, 1)
+
+
+def remove_invalid_rows(df: pd.DataFrame, column: str, bad_values: list, type_column: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Remove rows whose `column` holds a placeholder such as "?". Counts what each class lost."""
+    bad = df[column].isin(bad_values)
+    removed = df.loc[bad, type_column].value_counts()
+    table = pd.DataFrame({"before": df[type_column].value_counts(), "removed": removed}).fillna(0).astype(int)
+    table["removed_percent"] = (table["removed"] / table["before"] * 100).round(2)
+    table.index.name = type_column
+    return df.loc[~bad].reset_index(drop=True), table[table["removed"] > 0].sort_values("removed", ascending=False)
+
+
+def to_flag_columns(df: pd.DataFrame, columns: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Turn TRUE / FALSE columns (text or bool) into 0 / 1. Anything else would become missing and is counted."""
+    out = df.copy()
+    rows = []
+    for c in columns:
+        s = out[c]
+        if pd.api.types.is_bool_dtype(s):
+            flag = s.astype("int8")
+        else:
+            flag = s.astype("string").str.strip().str.upper().map({"TRUE": 1, "FALSE": 0, "1": 1, "0": 0})
+        rows.append({"column": c, "ones_percent": round(float(flag.mean() * 100), 2), "not_a_flag": int(flag.isna().sum())})
+        out[c] = flag.astype("float64") if flag.isna().any() else flag.astype("int8")
+    return out, pd.DataFrame(rows)
+
+
+def missing_by_class(df: pd.DataFrame, class_column: str) -> pd.DataFrame:
+    """Percent of missing values per class, for the columns that have any. The last row is all rows together."""
+    cols = [c for c in df.columns if c != class_column and df[c].isna().any()]
+    table = df[cols].isna().groupby(df[class_column]).mean().mul(100).round(1)
+    table.loc["ALL rows"] = (df[cols].isna().mean() * 100).round(1)
+    return table
+
+
 def remove_duplicates(df: pd.DataFrame, type_column: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Remove exact duplicate rows (all remaining columns, labels included) and count the loss per class."""
     clean = df.drop_duplicates().reset_index(drop=True)

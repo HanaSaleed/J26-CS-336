@@ -1,0 +1,13 @@
+id,need,status,columns,derived_from,columns_not_in_file,note
+flow_duration,Flow duration,covered,Duration,,,One value per flow record.
+packet_byte_counts,Packet and byte counts,covered,"Scr_bytes, Des_bytes, Scr_pkts, Des_pkts, Scr_ip_bytes, Des_ip_bytes, total_bytes, total_packet, missed_bytes",,,"Bytes and packets sent, received and in total."
+packet_size,Packet-size statistics,derived,,"Scr_bytes, Scr_pkts, Des_bytes, Des_pkts",,"No packet-size column. The mean packet size is bytes divided by packets, which I build in notebook 05."
+inter_arrival_time,Packet inter-arrival time,gap,,,,No time between packets. The rates below are the closest columns.
+rate,Packet and byte rate,covered,"paket_rate, byte_rate",,,Packets per second and bytes per second.
+tcp_flags,TCP flag behaviour,covered,"is_syn_only, Is_SYN_ACK, is_pure_ack, is_with_payload, FIN or RST",,,"SYN only, SYN-ACK, pure ACK, payload, FIN or RST. Bad_checksum and is_SYN_with_RST have one value in the whole file, so they are dropped."
+connection_state,Connection state (how it ended),covered,Conn_state,,,How the connection ended.
+destination_port,Destination port and service,covered,Des_port,,,Destination port.
+protocol_application,"Protocol and application fields (MQTT, Modbus, HTTP, DNS)",covered,"Protocol, Service",,,Protocol and service. There are no MQTT or Modbus fields.
+byte_direction,Direction of the bytes (sent and received),covered,"Scr_bytes_ratio, Des_bytes_ratio, Scr_packts_ratio, Des_pkts_ratio",,,Share of the bytes and packets sent by the source and by the destination.
+destination_diversity,Destination diversity (many destinations and ports),gap,,,,"Needs Des_IP in time windows. I tested windows in notebook 02: the median source contacts 1 destination in 60 s (maximum 8), and the rare attack types sit in too few windows. Not built."
+periodicity,Repeated or periodic communication,gap,,,,"Needs Timestamp and the addresses together. Not built, same reason as destination diversity."

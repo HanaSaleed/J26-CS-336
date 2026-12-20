@@ -1,0 +1,113 @@
+{
+  "title": "Information that APT detection needs from network traffic",
+  "note": "These are the information needs I check in every dataset (notebook 03). The list started from the candidate features in my proposal and was widened with the APT-stage features of the reference papers. 'basis' says where each need comes from, so that nothing is claimed that I did not read.",
+  "needs": [
+    {
+      "id": "flow_duration",
+      "need": "Flow duration",
+      "apt_behaviour": "A scan keeps a connection open only for a short time and then resets it. A command-and-control channel stays open for a long time with little traffic.",
+      "apt_stage": "Discovery, Command and Control",
+      "basis": "Proposal feature list; RAPTOR (Discovery stage text: scanning tools exchange data only for a short time)",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "packet_byte_counts",
+      "need": "Packet and byte counts",
+      "apt_behaviour": "Very small flows (probing), very large flows (collection and exfiltration) and floods of identical packets (impact) all show in the volume.",
+      "apt_stage": "Discovery, Collection, Exfiltration, Impact",
+      "basis": "Proposal feature list; RAPTOR Table I (packet counts of half-open and reset connections)",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "packet_size",
+      "need": "Packet-size statistics",
+      "apt_behaviour": "Scanning packets are shorter than the packets of a normal connection.",
+      "apt_stage": "Discovery, Fieldbus scanning",
+      "basis": "RAPTOR Table I (packet length: maximum, minimum, mean) and its Discovery and Fieldbus-scanning text",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "inter_arrival_time",
+      "need": "Packet inter-arrival time",
+      "apt_behaviour": "Scanning packets follow each other with very short gaps. A beacon follows with a regular gap.",
+      "apt_stage": "Discovery, Command and Control",
+      "basis": "RAPTOR Table I (packet inter-arrival time: maximum, minimum, mean)",
+      "needs_records_over_time": true
+    },
+    {
+      "id": "rate",
+      "need": "Packet and byte rate",
+      "apt_behaviour": "A flood or a fast scan sends many packets or bytes per second.",
+      "apt_stage": "Discovery, Impact",
+      "basis": "My own reasoning from packets, bytes and duration (to confirm with my supervisor)",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "tcp_flags",
+      "need": "TCP flag behaviour",
+      "apt_behaviour": "A port scan sends SYN packets that are never completed (half-open) or are answered with RESET. Fieldbus scanning shows short handshakes ending with FIN or RESET.",
+      "apt_stage": "Discovery, Fieldbus scanning",
+      "basis": "RAPTOR Table I (half-open connections, TCP RESET, TCP FIN, TCP 3-way handshakes)",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "connection_state",
+      "need": "Connection state (how it ended)",
+      "apt_behaviour": "A connection that gets no answer or is rejected is the mark of probing of closed ports.",
+      "apt_stage": "Discovery",
+      "basis": "RAPTOR (many closed ports and half-open connections during a port scan)",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "destination_port",
+      "need": "Destination port and service",
+      "apt_behaviour": "Fieldbus scanning sends packets to the ports of industrial protocols. Port scans go to many ports.",
+      "apt_stage": "Discovery, Fieldbus scanning, Lateral movement",
+      "basis": "RAPTOR Table I (destination ports per destination address) and Fieldbus-scanning text",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "protocol_application",
+      "need": "Protocol and application fields (MQTT, Modbus, HTTP, DNS)",
+      "apt_behaviour": "Attacks on IIoT use the application protocol itself: odd MQTT messages, Modbus requests, HTTP injection, DNS tunnelling.",
+      "apt_stage": "Discovery, Lateral movement, Command and Control, Collection",
+      "basis": "Proposal feature list (protocol information); RAPTOR (communication spoofing at the port of the industrial protocol)",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "byte_direction",
+      "need": "Direction of the bytes (sent and received)",
+      "apt_behaviour": "A large one-way upload points to exfiltration. A one-way request without a reply points to probing.",
+      "apt_stage": "Collection, Exfiltration",
+      "basis": "My own reasoning (to confirm with my supervisor)",
+      "needs_records_over_time": false
+    },
+    {
+      "id": "destination_diversity",
+      "need": "Destination diversity (many destinations and ports)",
+      "apt_behaviour": "A scanner contacts many addresses and ports in a short time.",
+      "apt_stage": "Discovery, Lateral movement",
+      "basis": "Proposal feature list; RAPTOR Table I (unique destination addresses, unique destination ports per address)",
+      "needs_records_over_time": true
+    },
+    {
+      "id": "periodicity",
+      "need": "Repeated or periodic communication",
+      "apt_behaviour": "A compromised host talks to its command server at regular intervals (a beacon).",
+      "apt_stage": "Command and Control",
+      "basis": "Proposal feature list; RAPTOR (command-and-control periodicity found with an autocorrelation test)",
+      "needs_records_over_time": true
+    }
+  ],
+  "made_up_name_patterns": {
+    "checksum": "checksum: computed from the packet bytes, not behaviour",
+    "trans_id": "transaction counter",
+    "stream": "stream index given by the capture tool",
+    "timestamp|time_stamp": "time stamp: time is never a model input",
+    "unused": "reserved field",
+    "(^|[._])(src|scr)_?port$": "source port: chosen by the client's operating system",
+    "(^|[._])seq($|[._])|seq_le|ack_raw|^tcp\\.ack$": "raw sequence or acknowledgement number: a start value chosen by each host"
+  },
+  "spelling_split_points": 50,
+  "shortcut_limit_percent": 95
+}

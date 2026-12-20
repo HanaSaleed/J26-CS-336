@@ -48,3 +48,48 @@ def plot_split_distribution(summary, parts: list[str], title: str, save_as: str 
         Path(save_as).parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_as, dpi=130)
     return fig
+
+
+STATUS_COLOURS = {"covered": BLUE, "derived": "#E0A030", "gap": RED}
+
+
+def plot_information_coverage(coverage, title: str, save_as: str | Path | None = None):
+    """One bar for every information need: blue = a column gives it, amber = can be calculated, red = gap."""
+    cov = coverage.iloc[::-1]
+    fig, ax = plt.subplots(figsize=(9, 0.42 * len(cov) + 1.6))
+    ax.barh(cov["need"].str.slice(0, 60), [1] * len(cov), color=[STATUS_COLOURS[s] for s in cov["status"]])
+    for y, (status, cols) in enumerate(zip(cov["status"], cov["columns"].where(cov["columns"] != "", cov["derived_from"]))):
+        n = len([c for c in str(cols).split(", ") if c])
+        label = {"covered": f"{n} column(s)", "derived": f"calculated from {n} column(s)", "gap": "gap"}[status]
+        ax.text(0.02, y, label, va="center", color="white", fontsize=8, fontweight="bold")
+    ax.set_xticks([])
+    ax.set_xlim(0, 1)
+    ax.set_title(title)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=c, label=l) for l, c in (("a column gives it", BLUE), ("calculated from other columns", "#E0A030"), ("gap", RED))],
+              loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=3, fontsize=8, frameon=False)
+    fig.tight_layout()
+    if save_as:
+        Path(save_as).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(save_as, dpi=130)
+    return fig
+
+
+def plot_one_column_screening(table, baseline: float, limit: float, title: str, top: int = 15, save_as: str | Path | None = None):
+    """Accuracy of the best single columns. The dashed lines show always-the-bigger-class and the shortcut limit."""
+    t = table.head(top).iloc[::-1]
+    fig, ax = plt.subplots(figsize=(9, 0.38 * len(t) + 1.8))
+    ax.barh(t["column"].astype(str), t["alone_accuracy_percent"], color=[RED if v >= limit else BLUE for v in t["alone_accuracy_percent"]])
+    for y, v in enumerate(t["alone_accuracy_percent"]):
+        ax.text(v, y, f" {v}%", va="center", fontsize=8)
+    ax.axvline(baseline, color=GREY, linestyle="--", label=f"always the bigger class ({baseline}%)")
+    ax.axvline(limit, color=RED, linestyle=":", label=f"shortcut limit ({limit}%)")
+    ax.set_xlim(0, 105)
+    ax.set_xlabel("accuracy of one column alone on a throw-away 70 / 30 split of the raw file (%)")
+    ax.set_title(title)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, fontsize=8, frameon=False)
+    fig.tight_layout()
+    if save_as:
+        Path(save_as).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(save_as, dpi=130, bbox_inches="tight")
+    return fig

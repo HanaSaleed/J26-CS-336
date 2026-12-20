@@ -134,3 +134,56 @@ def test_split_composition_and_saved_csv_round_trip(tmp_path):
     parts["train"].to_csv(path, index=False)
     out = pre.check_saved_csv(path, parts["train"], "Attack_type")
     assert out["same_shape"] and out["same_columns"] and out["same_class_counts"]
+
+
+def test_remove_invalid_rows_counts_loss_per_class():
+    df = pd.DataFrame({"Protocol": ["tcp", "?", "?", "udp", "tcp"], "class1": ["Normal", "Evil", "Evil", "Evil", "Normal"]})
+    clean, table = pre.remove_invalid_rows(df, "Protocol", ["?"], "class1")
+    assert len(clean) == 3 and "?" not in set(clean["Protocol"])
+    assert table.loc["Evil", "removed"] == 2 and table.loc["Evil", "removed_percent"] == pytest.approx(66.67)
+    assert "Normal" not in table.index
+
+
+def test_to_flag_columns_reads_text_and_bool_and_counts_the_rest():
+    df = pd.DataFrame({"a": ["TRUE", "FALSE", "TRUE", "FALSE"], "b": [True, False, False, False], "c": ["TRUE", "?", "FALSE", "TRUE"]})
+    out, table = pre.to_flag_columns(df, ["a", "b", "c"])
+    assert out["a"].tolist() == [1, 0, 1, 0] and out["b"].tolist() == [1, 0, 0, 0]
+    assert out["c"].isna().sum() == 1
+    assert table.set_index("column").loc["c", "not_a_flag"] == 1
+    assert table.set_index("column").loc["a", "ones_percent"] == 50.0
+
+
+def test_missing_by_class_lists_only_columns_with_gaps():
+    df = pd.DataFrame({"x": [1.0, np.nan, np.nan, 4.0], "y": [1, 2, 3, 4], "t": ["A", "A", "B", "B"]})
+    table = pre.missing_by_class(df, "t")
+    assert list(table.columns) == ["x"]
+    assert table.loc["A", "x"] == 50.0 and table.loc["B", "x"] == 50.0 and table.loc["ALL rows", "x"] == 50.0
+
+
+def test_column_relevance_marks_every_column_and_flags_unreviewed():
+    table = pre.column_relevance(["a", "b", "c", "y"], keep={"flags": ["a"]}, drop={"checksum": ["b"]}, labels=["y"])
+    got = table.set_index("column")
+    assert got.loc["a", "decision"] == "keep" and got.loc["a", "group_or_reason"] == "flags"
+    assert got.loc["b", "decision"] == "drop" and got.loc["y", "decision"] == "label"
+    assert got.loc["c", "decision"] == "not reviewed"
+    with pytest.raises(ValueError):
+        pre.column_relevance(["a"], keep={"g": ["a"]}, drop={"r": ["a"]}, labels=[])
+
+
+def test_normalise_placeholders_makes_zero_spellings_equal():
+    df = pd.DataFrame({"m": ["0", "0.0", "GET", "0", None], "n": [1, 2, 3, 4, 5]})
+    out, table = pre.normalise_placeholders(df, ["m"], ["0", "0.0"], "none")
+    assert out["m"].tolist() == ["none", "none", "GET", "none", "none"]
+    assert table.loc[0, "rows_changed"] == 4 and table.loc[0, "spellings"] == "0, 0.0"
+
+
+def test_screen_single_columns_finds_a_column_that_gives_the_answer():
+    n = 400
+    y = np.array(["Normal", "Attack"] * (n // 2))
+    shortcut = np.where(y == "Normal", "0", "0.0")
+    noise = np.random.default_rng(1).integers(0, 50, n)
+    train = pd.DataFrame({"t": y, "spelling": shortcut, "noise": noise})
+    test = train.copy()
+    table, baseline = pre.screen_single_columns(train, test, "t", "Normal")
+    assert table.iloc[0]["column"] == "spelling" and table.iloc[0]["alone_accuracy_percent"] == 100.0
+    assert baseline == 50.0 and table.set_index("column").loc["noise", "alone_accuracy_percent"] < 90

@@ -1,0 +1,26 @@
+column,unique_values,alone_accuracy_percent
+Des_bytes,33435,81.2
+Scr_ip_bytes,24379,80.3
+Des_bytes_ratio,45311,80.1
+total_bytes,40397,79.4
+Des_ip_bytes,35942,79.1
+Scr_bytes,15569,78.5
+Scr_bytes_ratio,45311,78.5
+Service,17,77.4
+Duration,208618,76.0
+paket_rate,187133,75.7
+Des_port,6089,75.6
+Scr_pkts,1009,72.5
+Des_pkts,1351,72.2
+Des_pkts_ratio,14370,71.6
+Scr_packts_ratio,14370,71.5
+total_packet,1940,71.1
+is_pure_ack,2,70.0
+Is_SYN_ACK,2,69.9
+byte_rate,205236,68.7
+is_with_payload,2,58.9
+Protocol,3,56.6
+is_syn_only,2,56.4
+missed_bytes,140,56.4
+Conn_state,2,56.4
+FIN or RST,2,56.4

@@ -1,0 +1,20 @@
+class1,before,after,removed,removed_percent
+Normal,421417,213898,207519,49.24
+RDOS,141261,76826,64435,45.61
+MQTT_cloud_broker_subscription,23524,8093,15431,65.6
+BruteForce,47241,33046,14195,30.05
+Discovering_resources,23148,13849,9299,40.17
+insider_malcious,17447,9127,8320,47.69
+Generic_scanning,50277,47184,3093,6.15
+Scanning_vulnerability,52852,50958,1894,3.58
+False_data_injection,5094,3373,1721,33.78
+Exfiltration,22134,20428,1706,7.71
+Dictionary,2572,1443,1129,43.9
+C&C,2863,2248,615,21.48
+fuzzing,1313,1137,176,13.4
+Reverse_shell,1016,953,63,6.2
+TCP Relay,2119,2085,34,1.6
+MitM,117,95,22,18.8
+Modbus_register_reading,5953,5942,11,0.18
+crypto-ransomware,304,298,6,1.97
+Fake_notification,28,28,0,0.0

@@ -36,7 +36,14 @@
     "column_summary": "docs/results/network_flow/ton_iot/column_summary.csv",
     "column_roles": "docs/results/network_flow/ton_iot/column_roles.csv",
     "data_quality": "docs/results/network_flow/ton_iot/data_quality.csv",
-    "figure_class_distribution": "docs/figures/network_flow/ton_iot/class_distribution.png"
+    "figure_class_distribution": "docs/figures/network_flow/ton_iot/class_distribution.png",
+    "required_information_coverage": "docs/results/network_flow/ton_iot/required_information_coverage.csv",
+    "required_information_evidence": "docs/results/network_flow/ton_iot/required_information_column_evidence.csv",
+    "required_information_spelling": "docs/results/network_flow/ton_iot/required_information_spelling_check.csv",
+    "required_information_screening": "docs/results/network_flow/ton_iot/required_information_one_column_screening.csv",
+    "required_information_decisions": "docs/results/network_flow/ton_iot/required_information_column_decisions.csv",
+    "figure_information_coverage": "docs/figures/network_flow/ton_iot/information_coverage.png",
+    "figure_one_column_screening": "docs/figures/network_flow/ton_iot/one_column_screening.png"
   },
   "identifier_columns": {
     "src_ip": "src_ip",
@@ -51,5 +58,135 @@
     "target_normal_share": 0.5,
     "normal_percent_in_file": 23.69,
     "why_not_before_the_split": "Extra normal rows made before the split put copies or near copies of the same row in train and in validate, and the test score becomes too good. test and validate keep real data only."
+  },
+  "normal_value": "normal",
+  "information_map": {
+    "flow_duration": {
+      "columns": [
+        "duration"
+      ],
+      "note": "One value per flow record."
+    },
+    "packet_byte_counts": {
+      "columns": [
+        "src_bytes",
+        "dst_bytes",
+        "src_pkts",
+        "dst_pkts",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "missed_bytes"
+      ],
+      "note": "Bytes and packets sent and received (payload bytes and IP bytes)."
+    },
+    "packet_size": {
+      "columns": [],
+      "derived_from": [
+        "src_bytes",
+        "src_pkts",
+        "dst_bytes",
+        "dst_pkts"
+      ],
+      "note": "No packet-size column. The mean packet size is bytes divided by packets, which I build in notebook 05."
+    },
+    "inter_arrival_time": {
+      "columns": [],
+      "note": "No time between packets and no time column in this file."
+    },
+    "rate": {
+      "columns": [],
+      "derived_from": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_pkts",
+        "dst_pkts"
+      ],
+      "note": "No rate column. Bytes or packets divided by duration, which I build in notebook 05."
+    },
+    "tcp_flags": {
+      "columns": [],
+      "note": "No flag columns. conn_state is the summary of the handshake."
+    },
+    "connection_state": {
+      "columns": [
+        "conn_state"
+      ],
+      "note": "How the connection ended (S0 = no answer, REJ = rejected, SF = normal and so on)."
+    },
+    "destination_port": {
+      "columns": [
+        "dst_port"
+      ],
+      "note": "Destination port."
+    },
+    "protocol_application": {
+      "columns": [
+        "proto",
+        "service",
+        "dns_qclass",
+        "dns_qtype",
+        "dns_rcode",
+        "dns_AA",
+        "dns_RD",
+        "dns_RA",
+        "dns_rejected"
+      ],
+      "note": "Protocol, service and the DNS answer fields. The HTTP, SSL and weird fields are filled in less than 0.2% of the rows, so I drop them."
+    },
+    "byte_direction": {
+      "columns": [],
+      "derived_from": [
+        "src_bytes",
+        "dst_bytes"
+      ],
+      "note": "No ratio column. The share of bytes sent is built from src_bytes and dst_bytes in notebook 05."
+    },
+    "destination_diversity": {
+      "columns": [],
+      "note": "Needs the destination address and a time window. This file has no time column, and it has only 51 different sources, so a count per source would identify the source, not the behaviour."
+    },
+    "periodicity": {
+      "columns": [],
+      "note": "Needs time. This file has no time column."
+    }
+  },
+  "cleaning": {
+    "apt_relevance": {
+      "note": "The columns I keep come from information_map (notebook 03). Every other column is dropped, with a reason below.",
+      "drop": {
+        "identifier: IP address (never a model input)": [
+          "src_ip",
+          "dst_ip"
+        ],
+        "source port: chosen by the client's operating system, it behaves like an identifier": [
+          "src_port"
+        ],
+        "free text or name of the testbed (a domain name, a certificate name, a web address, a browser name)": [
+          "dns_query",
+          "ssl_subject",
+          "ssl_issuer",
+          "http_uri",
+          "http_user_agent",
+          "http_orig_mime_types",
+          "http_resp_mime_types",
+          "weird_addl"
+        ],
+        "filled in fewer than 0.2% of the rows, no behaviour can be learned from a few rows": [
+          "ssl_version",
+          "ssl_cipher",
+          "ssl_resumed",
+          "ssl_established",
+          "http_trans_depth",
+          "http_method",
+          "http_version",
+          "http_request_body_len",
+          "http_response_body_len",
+          "http_status_code",
+          "weird_name",
+          "weird_notice"
+        ]
+      }
+    }
   }
 }

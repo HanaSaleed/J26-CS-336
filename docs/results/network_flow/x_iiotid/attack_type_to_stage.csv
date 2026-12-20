@@ -1,0 +1,20 @@
+class1,class2
+BruteForce,Weaponization
+C&C,C&C
+Dictionary,Weaponization
+Discovering_resources,Reconnaissance
+Exfiltration,Exfiltration
+Fake_notification,Tampering
+False_data_injection,Tampering
+Generic_scanning,Reconnaissance
+MQTT_cloud_broker_subscription,Lateral _movement
+MitM,Exploitation
+Modbus_register_reading,Lateral _movement
+Normal,Normal
+RDOS,RDOS
+Reverse_shell,Exploitation
+Scanning_vulnerability,Reconnaissance
+TCP Relay,Lateral _movement
+crypto-ransomware,crypto-ransomware
+fuzzing,Reconnaissance
+insider_malcious,Weaponization

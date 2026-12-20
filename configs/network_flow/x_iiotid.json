@@ -27,8 +27,13 @@
       "addr"
     ]
   },
-  "drop_candidates": [],
-  "drop_note": "Filled after the inspection notebook, once I have read the identifier and text columns.",
+  "drop_candidates": [
+    "Date",
+    "Timestamp",
+    "Scr_IP",
+    "Des_IP"
+  ],
+  "drop_note": "Time and IP columns are never model inputs. An attack is defined by behaviour, and the addresses and the clock change from network to network.",
   "seed": 42,
   "outputs": {
     "class_counts": "docs/results/network_flow/x_iiotid/class_counts.csv",
@@ -36,7 +41,25 @@
     "column_summary": "docs/results/network_flow/x_iiotid/column_summary.csv",
     "column_roles": "docs/results/network_flow/x_iiotid/column_roles.csv",
     "data_quality": "docs/results/network_flow/x_iiotid/data_quality.csv",
-    "figure_class_distribution": "docs/figures/network_flow/x_iiotid/class_distribution.png"
+    "figure_class_distribution": "docs/figures/network_flow/x_iiotid/class_distribution.png",
+    "cleaning_invalid_rows": "docs/results/network_flow/x_iiotid/cleaning_invalid_rows.csv",
+    "cleaning_flags": "docs/results/network_flow/x_iiotid/cleaning_flag_columns.csv",
+    "cleaning_numeric": "docs/results/network_flow/x_iiotid/cleaning_numeric_conversion.csv",
+    "missing_by_type": "docs/results/network_flow/x_iiotid/missing_by_attack_type.csv",
+    "cleaning_duplicates": "docs/results/network_flow/x_iiotid/cleaning_duplicates_by_class.csv",
+    "split_counts": "docs/results/network_flow/x_iiotid/split_counts.csv",
+    "split_composition": "docs/results/network_flow/x_iiotid/split_composition.csv",
+    "cleaning_constant": "docs/results/network_flow/x_iiotid/cleaning_constant_columns.csv",
+    "attack_type_stage_map": "docs/results/network_flow/x_iiotid/attack_type_to_stage.csv",
+    "figure_split_distribution": "docs/figures/network_flow/x_iiotid/split_distribution.png",
+    "column_screening": "docs/results/network_flow/x_iiotid/column_screening_one_column.csv",
+    "required_information_coverage": "docs/results/network_flow/x_iiotid/required_information_coverage.csv",
+    "required_information_evidence": "docs/results/network_flow/x_iiotid/required_information_column_evidence.csv",
+    "required_information_spelling": "docs/results/network_flow/x_iiotid/required_information_spelling_check.csv",
+    "required_information_screening": "docs/results/network_flow/x_iiotid/required_information_one_column_screening.csv",
+    "required_information_decisions": "docs/results/network_flow/x_iiotid/required_information_column_decisions.csv",
+    "figure_information_coverage": "docs/figures/network_flow/x_iiotid/information_coverage.png",
+    "figure_one_column_screening": "docs/figures/network_flow/x_iiotid/one_column_screening.png"
   },
   "extra_label_columns": [
     "class2"
@@ -52,7 +75,206 @@
   "allow_ipv6": true,
   "balance_train": {
     "needed": false,
-    "reason": "Normal is already 51.34% and attacks are 48.66% of the rows, so no extra normal rows are needed.",
-    "normal_percent_in_file": 51.34
+    "reason": "After cleaning, Normal is about 53.6% and attacks are 46.4%. That is within 4 points of 50:50, so no extra rows are needed.",
+    "normal_percent_in_file": 51.34,
+    "normal_percent_after_cleaning": 53.57
+  },
+  "cleaning": {
+    "invalid_rows": {
+      "column": "Protocol",
+      "values": [
+        "?"
+      ],
+      "why": "154 crypto-ransomware rows have '?' or '-' in every field (no network values at all). They are empty records, and a model could learn the placeholder instead of behaviour."
+    },
+    "to_flag": [
+      "is_syn_only",
+      "Is_SYN_ACK",
+      "is_pure_ack",
+      "is_with_payload",
+      "FIN or RST"
+    ],
+    "to_numeric": [
+      "Des_port",
+      "Duration",
+      "Scr_bytes",
+      "Des_bytes",
+      "missed_bytes",
+      "Scr_pkts",
+      "Scr_ip_bytes",
+      "Des_pkts",
+      "Des_ip_bytes",
+      "total_bytes",
+      "total_packet",
+      "paket_rate",
+      "byte_rate",
+      "Scr_packts_ratio",
+      "Des_pkts_ratio",
+      "Scr_bytes_ratio",
+      "Des_bytes_ratio"
+    ],
+    "split": {
+      "fractions": {
+        "train": 0.6,
+        "test": 0.2,
+        "validate": 0.2
+      },
+      "stratify_by": "class1",
+      "seed": 42,
+      "min_rows_for_all_parts": 10
+    },
+    "interim_dir": "data/interim/network_flow/x_iiotid",
+    "interim_note": "Cleaned splits are written here. This folder is ignored by Git.",
+    "window_features": {
+      "built": false,
+      "why": "Each row is already a flow record (duration, bytes, packets, rates, flags). A 60 s window per source IP has a median of 1 destination (maximum 8). Rare types sit in only a few windows (Fake_notification 14, MitM 10, crypto-ransomware 8), so a split by window would leave them out of some parts, and a split by row would put the same window in train and in test."
+    },
+    "apt_relevance": {
+      "note": "The columns I keep come from information_map (notebook 03). Every other column is dropped, with a reason below.",
+      "drop": {
+        "identifier: date, time or IP address (never a model input)": [
+          "Date",
+          "Timestamp",
+          "Scr_IP",
+          "Des_IP"
+        ],
+        "source port: chosen by the client's operating system, it behaves like an identifier": [
+          "Scr_port"
+        ],
+        "host-level or alert column (device telemetry, not network flow)": [
+          "Avg_user_time",
+          "Std_user_time",
+          "Avg_nice_time",
+          "Std_nice_time",
+          "Avg_system_time",
+          "Std_system_time",
+          "Avg_iowait_time",
+          "Std_iowait_time",
+          "Avg_ideal_time",
+          "Std_ideal_time",
+          "Avg_tps",
+          "Std_tps",
+          "Avg_rtps",
+          "Std_rtps",
+          "Avg_wtps",
+          "Std_wtps",
+          "Avg_ldavg_1",
+          "Std_ldavg_1",
+          "Avg_kbmemused",
+          "Std_kbmemused",
+          "Avg_num_Proc/s",
+          "Std_num_proc/s",
+          "Avg_num_cswch/s",
+          "std_num_cswch/s",
+          "anomaly_alert",
+          "OSSEC_alert",
+          "OSSEC_alert_level",
+          "Login_attempt",
+          "Succesful_login",
+          "File_activity",
+          "Process_activity",
+          "read_write_physical.process",
+          "is_privileged"
+        ],
+        "attack stage: one stage for each attack type (it would give the label away)": [
+          "class2"
+        ],
+        "constant: one value in the whole file, no information": [
+          "Bad_checksum",
+          "is_SYN_with_RST"
+        ]
+      }
+    },
+    "one_column_limit_percent": 95
+  },
+  "normal_value": "Normal",
+  "information_map": {
+    "flow_duration": {
+      "columns": [
+        "Duration"
+      ],
+      "note": "One value per flow record."
+    },
+    "packet_byte_counts": {
+      "columns": [
+        "Scr_bytes",
+        "Des_bytes",
+        "Scr_pkts",
+        "Des_pkts",
+        "Scr_ip_bytes",
+        "Des_ip_bytes",
+        "total_bytes",
+        "total_packet",
+        "missed_bytes"
+      ],
+      "note": "Bytes and packets sent, received and in total."
+    },
+    "packet_size": {
+      "columns": [],
+      "derived_from": [
+        "Scr_bytes",
+        "Scr_pkts",
+        "Des_bytes",
+        "Des_pkts"
+      ],
+      "note": "No packet-size column. The mean packet size is bytes divided by packets, which I build in notebook 05."
+    },
+    "inter_arrival_time": {
+      "columns": [],
+      "note": "No time between packets. The rates below are the closest columns."
+    },
+    "rate": {
+      "columns": [
+        "paket_rate",
+        "byte_rate"
+      ],
+      "note": "Packets per second and bytes per second."
+    },
+    "tcp_flags": {
+      "columns": [
+        "is_syn_only",
+        "Is_SYN_ACK",
+        "is_pure_ack",
+        "is_with_payload",
+        "FIN or RST"
+      ],
+      "note": "SYN only, SYN-ACK, pure ACK, payload, FIN or RST. Bad_checksum and is_SYN_with_RST have one value in the whole file, so they are dropped."
+    },
+    "connection_state": {
+      "columns": [
+        "Conn_state"
+      ],
+      "note": "How the connection ended."
+    },
+    "destination_port": {
+      "columns": [
+        "Des_port"
+      ],
+      "note": "Destination port."
+    },
+    "protocol_application": {
+      "columns": [
+        "Protocol",
+        "Service"
+      ],
+      "note": "Protocol and service. There are no MQTT or Modbus fields."
+    },
+    "byte_direction": {
+      "columns": [
+        "Scr_bytes_ratio",
+        "Des_bytes_ratio",
+        "Scr_packts_ratio",
+        "Des_pkts_ratio"
+      ],
+      "note": "Share of the bytes and packets sent by the source and by the destination."
+    },
+    "destination_diversity": {
+      "columns": [],
+      "note": "Needs Des_IP in time windows. I tested windows in notebook 02: the median source contacts 1 destination in 60 s (maximum 8), and the rare attack types sit in too few windows. Not built."
+    },
+    "periodicity": {
+      "columns": [],
+      "note": "Needs Timestamp and the addresses together. Not built, same reason as destination diversity."
+    }
   }
 }

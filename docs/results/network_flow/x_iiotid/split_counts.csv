@@ -1,0 +1,20 @@
+class1,train,test,validate,total,train_percent,test_percent,validate_percent
+Normal,128339,42780,42779,213898,60.0,20.0,20.0
+RDOS,46096,15365,15365,76826,60.0,20.0,20.0
+Scanning_vulnerability,30575,10192,10191,50958,60.0,20.0,20.0
+Generic_scanning,28310,9437,9437,47184,60.0,20.0,20.0
+BruteForce,19828,6609,6609,33046,60.0,20.0,20.0
+Exfiltration,12257,4086,4085,20428,60.0,20.0,20.0
+Discovering_resources,8309,2770,2770,13849,60.0,20.0,20.0
+insider_malcious,5476,1825,1826,9127,60.0,20.0,20.0
+MQTT_cloud_broker_subscription,4856,1619,1618,8093,60.0,20.0,20.0
+Modbus_register_reading,3565,1188,1189,5942,60.0,20.0,20.0
+False_data_injection,2024,675,674,3373,60.0,20.0,20.0
+C&C,1349,450,449,2248,60.0,20.0,20.0
+TCP Relay,1251,417,417,2085,60.0,20.0,20.0
+Dictionary,866,289,288,1443,60.0,20.0,20.0
+fuzzing,682,227,228,1137,60.0,20.0,20.1
+Reverse_shell,572,191,190,953,60.0,20.0,19.9
+crypto-ransomware,179,60,59,298,60.1,20.1,19.8
+MitM,57,19,19,95,60.0,20.0,20.0
+Fake_notification,17,6,5,28,60.7,21.4,17.9
