@@ -1,0 +1,100 @@
+{
+  "dataset": "edge_iiotset",
+  "role": "primary development and evaluation dataset (proposal, Section on data)",
+  "raw_path": "../datasets/edge_iiotset/ML-EdgeIIoT-dataset.csv",
+  "raw_path_note": "Relative to the repo root. The dataset stays outside Git.",
+  "label_column": "Attack_label",
+  "attack_type_column": "Attack_type",
+  "label_note": "Attack_label is 0/1 (benign/malicious) and is the first task. Attack_type is used only for stratified splits and per-class recall. Names are confirmed in notebook 01.",
+  "drop_candidates": [
+    "ip.src_host",
+    "ip.dst_host",
+    "frame.time",
+    "tcp.options",
+    "tcp.payload",
+    "http.file_data",
+    "http.request.full_uri",
+    "http.request.uri.query",
+    "mqtt.msg"
+  ],
+  "drop_reason": "Identifiers, raw timestamps and payload or URL text. They let a model memorise the testbed instead of learning behaviour (proposal SO1: remove leakage-prone features).",
+  "review_columns": [
+    "dns.qry.name",
+    "dns.qry.name.len"
+  ],
+  "review_note": "Text of the DNS name can leak the attack tool. Length may be fine. Decide after notebook 01.",
+  "proposal_features": {
+    "flow duration": {
+      "columns": [
+        "frame.time"
+      ],
+      "note": "needs timestamps"
+    },
+    "packet and byte counts": {
+      "columns": [
+        "tcp.len",
+        "mqtt.len",
+        "mbtcp.len",
+        "http.content_length"
+      ]
+    },
+    "packet-size statistics": {
+      "columns": [
+        "tcp.len",
+        "mqtt.len",
+        "mbtcp.len",
+        "http.content_length"
+      ]
+    },
+    "packet inter-arrival time": {
+      "columns": [
+        "frame.time",
+        "udp.time_delta"
+      ]
+    },
+    "TCP flag behaviour": {
+      "columns": [
+        "tcp.flags",
+        "tcp.flags.ack",
+        "tcp.connection.syn",
+        "tcp.connection.synack",
+        "tcp.connection.fin",
+        "tcp.connection.rst"
+      ]
+    },
+    "destination-address diversity": {
+      "columns": [
+        "ip.dst_host"
+      ],
+      "note": "needs destination IP"
+    },
+    "destination-port diversity": {
+      "columns": [
+        "tcp.dstport",
+        "udp.port"
+      ]
+    },
+    "repeated or periodic communication": {
+      "columns": [
+        "frame.time"
+      ],
+      "note": "needs timestamps"
+    },
+    "protocol information": {
+      "columns": [
+        "mqtt.protoname",
+        "mqtt.msgtype",
+        "mbtcp.unit_id",
+        "dns.qry.type",
+        "http.request.method"
+      ]
+    }
+  },
+  "seed": 42,
+  "outputs": {
+    "class_counts": "docs/results/network_flow/edge_iiotset/class_counts.csv",
+    "column_summary": "docs/results/network_flow/edge_iiotset/column_summary.csv",
+    "feature_availability": "docs/results/network_flow/edge_iiotset/feature_availability.csv",
+    "figure_class_distribution": "docs/figures/network_flow/edge_iiotset/class_distribution.png"
+  }
+}

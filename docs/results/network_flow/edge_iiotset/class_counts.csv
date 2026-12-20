@@ -1,0 +1,16 @@
+Attack_type,count,percent
+Normal,24301,15.4
+DDoS_UDP,14498,9.19
+DDoS_ICMP,14090,8.93
+Ransomware,10925,6.92
+DDoS_HTTP,10561,6.69
+SQL_injection,10311,6.53
+Uploading,10269,6.51
+DDoS_TCP,10247,6.49
+Backdoor,10195,6.46
+Vulnerability_scanner,10076,6.39
+Port_Scanning,10071,6.38
+XSS,10052,6.37
+Password,9989,6.33
+MITM,1214,0.77
+Fingerprinting,1001,0.63

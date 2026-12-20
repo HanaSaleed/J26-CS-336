@@ -1,0 +1,10 @@
+proposal_feature,status,usable_columns,constant_columns,dropped_columns,not_in_file,note
+flow duration,blocked by drop,,,frame.time,,needs timestamps
+packet and byte counts,partly available,"tcp.len, mqtt.len, http.content_length",mbtcp.len,,,
+packet-size statistics,partly available,"tcp.len, mqtt.len, http.content_length",mbtcp.len,,,
+packet inter-arrival time,partly available,udp.time_delta,,frame.time,,
+TCP flag behaviour,available,"tcp.flags, tcp.flags.ack, tcp.connection.syn, tcp.connection.synack, tcp.connection.fin, tcp.connection.rst",,,,
+destination-address diversity,blocked by drop,,,ip.dst_host,,needs destination IP
+destination-port diversity,available,"tcp.dstport, udp.port",,,,
+repeated or periodic communication,blocked by drop,,,frame.time,,needs timestamps
+protocol information,partly available,"mqtt.protoname, mqtt.msgtype, http.request.method","mbtcp.unit_id, dns.qry.type",,,
