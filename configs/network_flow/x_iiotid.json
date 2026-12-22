@@ -59,7 +59,15 @@
     "required_information_screening": "docs/results/network_flow/x_iiotid/required_information_one_column_screening.csv",
     "required_information_decisions": "docs/results/network_flow/x_iiotid/required_information_column_decisions.csv",
     "figure_information_coverage": "docs/figures/network_flow/x_iiotid/information_coverage.png",
-    "figure_one_column_screening": "docs/figures/network_flow/x_iiotid/one_column_screening.png"
+    "figure_one_column_screening": "docs/figures/network_flow/x_iiotid/one_column_screening.png",
+    "features_missing_groups": "docs/results/network_flow/x_iiotid/features_missing_flag_groups.csv",
+    "features_fill_values": "docs/results/network_flow/x_iiotid/features_fill_values.csv",
+    "features_categories": "docs/results/network_flow/x_iiotid/features_categories.csv",
+    "features_importance": "docs/results/network_flow/x_iiotid/features_importance.csv",
+    "features_summary": "docs/results/network_flow/x_iiotid/features_summary.csv",
+    "features_balance": "docs/results/network_flow/x_iiotid/features_balance_train.csv",
+    "features_recipe": "docs/results/network_flow/x_iiotid/features_recipe.json",
+    "figure_feature_importance": "docs/figures/network_flow/x_iiotid/feature_importance.png"
   },
   "extra_label_columns": [
     "class2"
@@ -74,10 +82,12 @@
   "identifier_note": "Timestamp is a Unix time in seconds (stored as text). Date is a day text such as 9/01/2020. Both have missing values (Date 331, Timestamp 297).",
   "allow_ipv6": true,
   "balance_train": {
-    "needed": false,
-    "reason": "After cleaning, Normal is about 53.6% and attacks are 46.4%. That is within 4 points of 50:50, so no extra rows are needed.",
-    "normal_percent_in_file": 51.34,
-    "normal_percent_after_cleaning": 53.57
+    "needed": true,
+    "stage": "after the split, inside the training part only (notebook 05)",
+    "method": "SMOTE on standardised train features. Attack rows are never removed.",
+    "target_normal_share": 0.5,
+    "normal_percent_after_cleaning": 43.56,
+    "why_not_before_the_split": "Extra normal rows made before the split put copies or near copies of the same row in train and in validate, and the test score becomes too good. test and validate keep real data only."
   },
   "cleaning": {
     "invalid_rows": {
@@ -275,6 +285,55 @@
     "periodicity": {
       "columns": [],
       "note": "Needs Timestamp and the addresses together. Not built, same reason as destination diversity."
+    }
+  },
+  "features": {
+    "processed_dir": "data/processed/network_flow/x_iiotid",
+    "processed_note": "Feature files for the models are written here, in a folder full/ and a folder compact/. This folder is ignored by Git.",
+    "label_out": "label",
+    "type_out": "attack_type",
+    "missing_flag_min_percent": 1.0,
+    "derived": {
+      "Scr_mean_packet_size": {
+        "bytes": [
+          "Scr_ip_bytes"
+        ],
+        "packets": [
+          "Scr_pkts"
+        ]
+      },
+      "Des_mean_packet_size": {
+        "bytes": [
+          "Des_ip_bytes"
+        ],
+        "packets": [
+          "Des_pkts"
+        ]
+      },
+      "mean_packet_size": {
+        "bytes": [
+          "Scr_ip_bytes",
+          "Des_ip_bytes"
+        ],
+        "packets": [
+          "total_packet"
+        ]
+      }
+    },
+    "derived_note": "X-IIoTID has no packet-size column. The mean packet size of one flow is its IP bytes divided by its packets (RAPTOR uses the packet length as a feature).",
+    "one_hot": [
+      "Protocol",
+      "Service"
+    ],
+    "rare_category_percent": 0.1,
+    "compact": {
+      "k": 12,
+      "importance_sample": 100000,
+      "trees": 100
+    },
+    "smote": {
+      "target_share": 0.5,
+      "k_neighbors": 5
     }
   }
 }

@@ -1,0 +1,3 @@
+column,values_kept,values
+Protocol,3,"icmp, tcp, udp"
+Service,14,"coap, dns, echo, http, https, modbus, mqtt, netbios-ns, other, private, simple_service_discovery, smtp, ssh, websocket"

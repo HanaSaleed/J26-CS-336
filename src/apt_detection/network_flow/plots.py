@@ -93,3 +93,19 @@ def plot_one_column_screening(table, baseline: float, limit: float, title: str, 
         Path(save_as).parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_as, dpi=130, bbox_inches="tight")
     return fig
+
+
+def plot_feature_importance(table, compact: list[str], title: str, top: int = 25, save_as: str | Path | None = None):
+    """Random Forest importance of the best features. Blue = in the compact set, grey = only in the full set."""
+    t = table.head(top).iloc[::-1]
+    fig, ax = plt.subplots(figsize=(9, 0.32 * len(t) + 1.6))
+    ax.barh(t["feature"].astype(str), t["importance"], color=[BLUE if f in compact else GREY for f in t["feature"]])
+    ax.set_xlabel("importance (Random Forest on the train part)")
+    ax.set_title(title)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=BLUE, label="compact set"), Patch(color=GREY, label="full set only")], loc="lower right", fontsize=8)
+    fig.tight_layout()
+    if save_as:
+        Path(save_as).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(save_as, dpi=130)
+    return fig

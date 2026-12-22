@@ -1,0 +1,47 @@
+feature,importance,cumulative_percent,information_need
+Duration,0.15917,15.9,flow_duration
+Scr_mean_packet_size,0.07012,22.9,packet_size (calculated)
+Des_port,0.06157,29.1,destination_port
+Des_bytes,0.05728,34.8,packet_byte_counts
+Des_mean_packet_size,0.05426,40.2,packet_size (calculated)
+mean_packet_size,0.04831,45.1,packet_size (calculated)
+Scr_bytes,0.04419,49.5,packet_byte_counts
+Scr_bytes_ratio,0.04347,53.8,byte_direction
+Des_bytes_ratio,0.04043,57.9,byte_direction
+total_bytes,0.03833,61.7,packet_byte_counts
+paket_rate,0.03739,65.5,rate
+Des_ip_bytes,0.03207,68.7,packet_byte_counts
+Scr_ip_bytes,0.02933,71.6,packet_byte_counts
+Scr_packts_ratio,0.02558,74.2,byte_direction
+Des_pkts_ratio,0.0219,76.3,byte_direction
+is_pure_ack,0.01976,78.3,tcp_flags
+byte_rate,0.0191,80.2,rate
+is_with_payload,0.01703,81.9,tcp_flags
+Service=dns,0.01669,83.6,protocol_application
+Des_pkts,0.0156,85.2,packet_byte_counts
+Conn_state,0.01472,86.6,connection_state
+Scr_pkts,0.01391,88.0,packet_byte_counts
+Is_SYN_ACK,0.01318,89.3,tcp_flags
+FIN or RST,0.01261,90.6,tcp_flags
+Protocol=tcp,0.01237,91.8,protocol_application
+is_syn_only,0.01168,93.0,tcp_flags
+total_packet,0.01097,94.1,packet_byte_counts
+Protocol=udp,0.00995,95.1,protocol_application
+Service=coap,0.00977,96.1,protocol_application
+Service=mqtt,0.00954,97.0,protocol_application
+Service=websocket,0.00859,97.9,protocol_application
+Service=http,0.00471,98.4,protocol_application
+Service=modbus,0.00431,98.8,protocol_application
+Service=ssh,0.00375,99.2,protocol_application
+was_missing_Scr_pkts,0.00197,99.4,missing-value flag
+was_missing_Scr_bytes,0.00197,99.6,missing-value flag
+Service=smtp,0.00185,99.7,protocol_application
+Service=simple_service_discovery,0.00084,99.8,protocol_application
+Protocol=icmp,0.00076,99.9,protocol_application
+Service=private,0.0003,99.9,protocol_application
+Service=https,0.00023,100.0,protocol_application
+Service=netbios-ns,0.0002,100.0,protocol_application
+Service=echo,0.00019,100.0,protocol_application
+missed_bytes,2e-05,100.0,packet_byte_counts
+Service=other,1e-05,100.0,protocol_application
+Protocol=other,0.0,100.0,protocol_application

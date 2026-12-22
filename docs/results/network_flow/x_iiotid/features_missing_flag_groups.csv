@@ -1,0 +1,3 @@
+flag,columns,missing_percent
+was_missing_Scr_bytes,"Scr_bytes, Des_bytes, total_bytes, paket_rate, byte_rate, Scr_bytes_ratio, Des_bytes_ratio",19.45
+was_missing_Scr_pkts,"Scr_pkts, Scr_ip_bytes, Des_pkts, Des_ip_bytes, total_packet, Scr_packts_ratio, Des_pkts_ratio",19.41

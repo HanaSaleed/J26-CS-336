@@ -1,0 +1,156 @@
+{
+  "missing_flag_groups": [
+    {
+      "flag": "was_missing_Scr_bytes",
+      "columns": "Scr_bytes, Des_bytes, total_bytes, paket_rate, byte_rate, Scr_bytes_ratio, Des_bytes_ratio",
+      "missing_percent": 19.45
+    },
+    {
+      "flag": "was_missing_Scr_pkts",
+      "columns": "Scr_pkts, Scr_ip_bytes, Des_pkts, Des_ip_bytes, total_packet, Scr_packts_ratio, Des_pkts_ratio",
+      "missing_percent": 19.41
+    }
+  ],
+  "derived": {
+    "Scr_mean_packet_size": {
+      "bytes": [
+        "Scr_ip_bytes"
+      ],
+      "packets": [
+        "Scr_pkts"
+      ]
+    },
+    "Des_mean_packet_size": {
+      "bytes": [
+        "Des_ip_bytes"
+      ],
+      "packets": [
+        "Des_pkts"
+      ]
+    },
+    "mean_packet_size": {
+      "bytes": [
+        "Scr_ip_bytes",
+        "Des_ip_bytes"
+      ],
+      "packets": [
+        "total_packet"
+      ]
+    }
+  },
+  "fill_values": {
+    "Des_port": 800.0,
+    "Duration": 0.677284,
+    "Scr_bytes": 595.0,
+    "Des_bytes": 216.0,
+    "Conn_state": 1.0,
+    "missed_bytes": 0.0,
+    "is_syn_only": 1.0,
+    "Is_SYN_ACK": 1.0,
+    "is_pure_ack": 1.0,
+    "is_with_payload": 1.0,
+    "FIN or RST": 1.0,
+    "Scr_pkts": 6.0,
+    "Scr_ip_bytes": 928.0,
+    "Des_pkts": 5.0,
+    "Des_ip_bytes": 525.0,
+    "total_bytes": 2322.0,
+    "total_packet": 10.0,
+    "paket_rate": 37.69944827,
+    "byte_rate": 9705.979798,
+    "Scr_packts_ratio": 0.500618047,
+    "Des_pkts_ratio": 0.499381953,
+    "Scr_bytes_ratio": 0.523809524,
+    "Des_bytes_ratio": 0.476190476,
+    "Scr_mean_packet_size": 122.33333333333333,
+    "Des_mean_packet_size": 115.6,
+    "mean_packet_size": 156.27272727272728
+  },
+  "one_hot_categories": {
+    "Protocol": [
+      "icmp",
+      "tcp",
+      "udp"
+    ],
+    "Service": [
+      "coap",
+      "dns",
+      "echo",
+      "http",
+      "https",
+      "modbus",
+      "mqtt",
+      "netbios-ns",
+      "other",
+      "private",
+      "simple_service_discovery",
+      "smtp",
+      "ssh",
+      "websocket"
+    ]
+  },
+  "full_features": [
+    "Des_port",
+    "Duration",
+    "Scr_bytes",
+    "Des_bytes",
+    "Conn_state",
+    "missed_bytes",
+    "is_syn_only",
+    "Is_SYN_ACK",
+    "is_pure_ack",
+    "is_with_payload",
+    "FIN or RST",
+    "Scr_pkts",
+    "Scr_ip_bytes",
+    "Des_pkts",
+    "Des_ip_bytes",
+    "total_bytes",
+    "total_packet",
+    "paket_rate",
+    "byte_rate",
+    "Scr_packts_ratio",
+    "Des_pkts_ratio",
+    "Scr_bytes_ratio",
+    "Des_bytes_ratio",
+    "was_missing_Scr_bytes",
+    "was_missing_Scr_pkts",
+    "Scr_mean_packet_size",
+    "Des_mean_packet_size",
+    "mean_packet_size",
+    "Protocol=icmp",
+    "Protocol=tcp",
+    "Protocol=udp",
+    "Protocol=other",
+    "Service=coap",
+    "Service=dns",
+    "Service=echo",
+    "Service=http",
+    "Service=https",
+    "Service=modbus",
+    "Service=mqtt",
+    "Service=netbios-ns",
+    "Service=other",
+    "Service=private",
+    "Service=simple_service_discovery",
+    "Service=smtp",
+    "Service=ssh",
+    "Service=websocket"
+  ],
+  "compact_features": [
+    "Duration",
+    "Scr_mean_packet_size",
+    "Des_port",
+    "Des_bytes",
+    "Des_mean_packet_size",
+    "mean_packet_size",
+    "Scr_bytes",
+    "Scr_bytes_ratio",
+    "Des_bytes_ratio",
+    "total_bytes",
+    "paket_rate",
+    "Des_ip_bytes"
+  ],
+  "label_out": "label",
+  "type_out": "attack_type"
+}

@@ -1,0 +1,9 @@
+set,part,rows,features,normal_percent
+full,train,294608,46,43.56
+full,test,98205,46,43.56
+full,validate,98198,46,43.56
+compact,train,294608,12,43.56
+compact,test,98205,12,43.56
+compact,validate,98198,12,43.56
+full,train_balanced,332538,46,50.0
+compact,train_balanced,332538,12,50.0
