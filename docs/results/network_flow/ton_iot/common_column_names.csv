@@ -1,0 +1,13 @@
+toniot_name,common_name,reference
+duration,Duration,X-IIoTID
+src_bytes,Scr_bytes,X-IIoTID
+dst_bytes,Des_bytes,X-IIoTID
+src_pkts,Scr_pkts,X-IIoTID
+dst_pkts,Des_pkts,X-IIoTID
+src_ip_bytes,Scr_ip_bytes,X-IIoTID
+dst_ip_bytes,Des_ip_bytes,X-IIoTID
+missed_bytes,missed_bytes,X-IIoTID
+conn_state,Conn_state,X-IIoTID
+dst_port,Des_port,X-IIoTID
+proto,Protocol,X-IIoTID
+service,Service,X-IIoTID

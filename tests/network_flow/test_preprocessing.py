@@ -187,3 +187,10 @@ def test_screen_single_columns_finds_a_column_that_gives_the_answer():
     table, baseline = pre.screen_single_columns(train, test, "t", "Normal")
     assert table.iloc[0]["column"] == "spelling" and table.iloc[0]["alone_accuracy_percent"] == 100.0
     assert baseline == 50.0 and table.set_index("column").loc["noise", "alone_accuracy_percent"] < 90
+
+
+def test_placeholder_by_class_counts_the_placeholder_share_per_class():
+    df = pd.DataFrame({"service": ["-", "-", "dns", "http", "-", "dns"], "type": ["a", "a", "a", "b", "b", "b"]})
+    t = pre.placeholder_by_class(df, ["service", "missing_column"], "-", "type")
+    assert list(t.columns) == ["service"]
+    assert t.loc["a", "service"] == 66.7 and t.loc["b", "service"] == 33.3 and t.loc["ALL rows", "service"] == 50.0

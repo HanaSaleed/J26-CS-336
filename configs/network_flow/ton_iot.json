@@ -43,7 +43,23 @@
     "required_information_screening": "docs/results/network_flow/ton_iot/required_information_one_column_screening.csv",
     "required_information_decisions": "docs/results/network_flow/ton_iot/required_information_column_decisions.csv",
     "figure_information_coverage": "docs/figures/network_flow/ton_iot/information_coverage.png",
-    "figure_one_column_screening": "docs/figures/network_flow/ton_iot/one_column_screening.png"
+    "figure_one_column_screening": "docs/figures/network_flow/ton_iot/one_column_screening.png",
+    "cleaning_placeholders": "docs/results/network_flow/ton_iot/cleaning_placeholder_by_class.csv",
+    "cleaning_duplicates": "docs/results/network_flow/ton_iot/cleaning_duplicates_by_class.csv",
+    "split_counts": "docs/results/network_flow/ton_iot/split_counts.csv",
+    "split_composition": "docs/results/network_flow/ton_iot/split_composition.csv",
+    "cleaning_constant": "docs/results/network_flow/ton_iot/cleaning_constant_columns.csv",
+    "column_screening": "docs/results/network_flow/ton_iot/column_screening_one_column.csv",
+    "figure_split_distribution": "docs/figures/network_flow/ton_iot/split_distribution.png",
+    "common_names": "docs/results/network_flow/ton_iot/common_column_names.csv",
+    "features_missing_groups": "docs/results/network_flow/ton_iot/features_missing_flag_groups.csv",
+    "features_fill_values": "docs/results/network_flow/ton_iot/features_fill_values.csv",
+    "features_categories": "docs/results/network_flow/ton_iot/features_categories.csv",
+    "features_importance": "docs/results/network_flow/ton_iot/features_importance.csv",
+    "features_summary": "docs/results/network_flow/ton_iot/features_summary.csv",
+    "features_balance": "docs/results/network_flow/ton_iot/features_balance_train.csv",
+    "features_recipe": "docs/results/network_flow/ton_iot/features_recipe.json",
+    "figure_feature_importance": "docs/figures/network_flow/ton_iot/feature_importance.png"
   },
   "identifier_columns": {
     "src_ip": "src_ip",
@@ -187,6 +203,191 @@
           "weird_notice"
         ]
       }
+    },
+    "placeholders": {
+      "columns": [
+        "service",
+        "dns_AA",
+        "dns_RD",
+        "dns_RA",
+        "dns_rejected"
+      ],
+      "value": "-",
+      "why": "The capture tool writes '-' for 'no value'. For service it means the tool could not name the service. For the DNS fields it means the flow is not a DNS flow. I keep '-' as its own category, because the share of '-' can differ between attack types."
+    },
+    "to_numeric": [],
+    "split": {
+      "fractions": {
+        "train": 0.6,
+        "test": 0.2,
+        "validate": 0.2
+      },
+      "stratify_by": "type",
+      "seed": 42,
+      "min_rows_for_all_parts": 10
+    },
+    "interim_dir": "data/interim/network_flow/ton_iot",
+    "interim_note": "Cleaned splits are written here. This folder is ignored by Git.",
+    "window_features": {
+      "built": false,
+      "why": "This file has no time column, so no window can be built. Each row is one flow record with its own duration, bytes, packets and connection state."
+    },
+    "one_column_limit_percent": 95,
+    "common_names": {
+      "reference_dataset": "X-IIoTID",
+      "map": {
+        "duration": "Duration",
+        "src_bytes": "Scr_bytes",
+        "dst_bytes": "Des_bytes",
+        "src_pkts": "Scr_pkts",
+        "dst_pkts": "Des_pkts",
+        "src_ip_bytes": "Scr_ip_bytes",
+        "dst_ip_bytes": "Des_ip_bytes",
+        "missed_bytes": "missed_bytes",
+        "conn_state": "Conn_state",
+        "dst_port": "Des_port",
+        "proto": "Protocol",
+        "service": "Service"
+      },
+      "no_counterpart": [
+        "dns_qclass",
+        "dns_qtype",
+        "dns_rcode",
+        "dns_AA",
+        "dns_RD",
+        "dns_RA",
+        "dns_rejected"
+      ],
+      "note": "Only the names are made equal. The values can still differ: in X-IIoTID Conn_state is 0 or 1, in ToN-IoT it has 13 connection states. The values are made comparable later, in the cross-dataset notebooks."
+    }
+  },
+  "features": {
+    "processed_dir": "data/processed/network_flow/ton_iot",
+    "processed_note": "Feature files for the models are written here, in a folder full/ and a folder compact/. This folder is ignored by Git.",
+    "label_out": "label",
+    "type_out": "attack_type",
+    "missing_flag_min_percent": 1.0,
+    "derived": {
+      "Scr_mean_packet_size": {
+        "bytes": [
+          "Scr_ip_bytes"
+        ],
+        "packets": [
+          "Scr_pkts"
+        ],
+        "need": "packet_size"
+      },
+      "Des_mean_packet_size": {
+        "bytes": [
+          "Des_ip_bytes"
+        ],
+        "packets": [
+          "Des_pkts"
+        ],
+        "need": "packet_size"
+      },
+      "total_bytes": {
+        "sum": [
+          "Scr_bytes",
+          "Des_bytes",
+          "Scr_ip_bytes",
+          "Des_ip_bytes"
+        ],
+        "need": "packet_byte_counts"
+      },
+      "total_packet": {
+        "sum": [
+          "Scr_pkts",
+          "Des_pkts"
+        ],
+        "need": "packet_byte_counts"
+      },
+      "mean_packet_size": {
+        "bytes": [
+          "Scr_ip_bytes",
+          "Des_ip_bytes"
+        ],
+        "packets": [
+          "total_packet"
+        ],
+        "need": "packet_size"
+      },
+      "paket_rate": {
+        "numerator": [
+          "total_packet"
+        ],
+        "denominator": [
+          "Duration"
+        ],
+        "need": "rate"
+      },
+      "byte_rate": {
+        "numerator": [
+          "total_bytes"
+        ],
+        "denominator": [
+          "Duration"
+        ],
+        "need": "rate"
+      },
+      "Scr_bytes_ratio": {
+        "numerator": [
+          "Scr_bytes",
+          "Scr_ip_bytes"
+        ],
+        "denominator": [
+          "total_bytes"
+        ],
+        "need": "byte_direction"
+      },
+      "Des_bytes_ratio": {
+        "numerator": [
+          "Des_bytes",
+          "Des_ip_bytes"
+        ],
+        "denominator": [
+          "total_bytes"
+        ],
+        "need": "byte_direction"
+      },
+      "Scr_packts_ratio": {
+        "numerator": [
+          "Scr_pkts"
+        ],
+        "denominator": [
+          "total_packet"
+        ],
+        "need": "byte_direction"
+      },
+      "Des_pkts_ratio": {
+        "numerator": [
+          "Des_pkts"
+        ],
+        "denominator": [
+          "total_packet"
+        ],
+        "need": "byte_direction"
+      }
+    },
+    "derived_note": "ToN-IoT has no packet-size, rate or direction columns. I calculate them from the columns of the file, with the same names and the same formulas that X-IIoTID uses (checked on its data): total_bytes is the sum of the payload bytes and the IP bytes of both directions, a rate is a total divided by Duration, a share is one direction divided by the total. A flow with Duration 0 or 0 packets gets a gap, filled with the train median.",
+    "one_hot": [
+      "Protocol",
+      "Service",
+      "Conn_state",
+      "dns_AA",
+      "dns_RD",
+      "dns_RA",
+      "dns_rejected"
+    ],
+    "rare_category_percent": 0.1,
+    "compact": {
+      "k": 12,
+      "importance_sample": 100000,
+      "trees": 100
+    },
+    "smote": {
+      "target_share": 0.5,
+      "k_neighbors": 5
     }
   }
 }

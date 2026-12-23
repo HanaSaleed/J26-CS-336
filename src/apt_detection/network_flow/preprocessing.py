@@ -433,6 +433,16 @@ def missing_by_class(df: pd.DataFrame, class_column: str) -> pd.DataFrame:
     return table
 
 
+def placeholder_by_class(df: pd.DataFrame, columns: list[str], value: str, class_column: str) -> pd.DataFrame:
+    """Percent of rows that hold the placeholder `value` (for example "-") in each column, for every class.
+    The last row is all rows together. A placeholder is a way to say "no value", so a different share in each class is information."""
+    cols = [c for c in columns if c in df.columns]
+    flags = df[cols].astype(str).eq(value)
+    table = flags.groupby(df[class_column]).mean().mul(100).round(1)
+    table.loc["ALL rows"] = (flags.mean() * 100).round(1)
+    return table
+
+
 def remove_duplicates(df: pd.DataFrame, type_column: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Remove exact duplicate rows (all remaining columns, labels included) and count the loss per class."""
     clean = df.drop_duplicates().reset_index(drop=True)
