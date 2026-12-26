@@ -1,0 +1,260 @@
+{
+  "missing_flag_groups": [],
+  "derived": {
+    "Scr_mean_packet_size": {
+      "bytes": [
+        "Scr_ip_bytes"
+      ],
+      "packets": [
+        "Scr_pkts"
+      ],
+      "need": "packet_size"
+    },
+    "Des_mean_packet_size": {
+      "bytes": [
+        "Des_ip_bytes"
+      ],
+      "packets": [
+        "Des_pkts"
+      ],
+      "need": "packet_size"
+    },
+    "total_bytes": {
+      "sum": [
+        "Scr_bytes",
+        "Des_bytes",
+        "Scr_ip_bytes",
+        "Des_ip_bytes"
+      ],
+      "need": "packet_byte_counts"
+    },
+    "total_packet": {
+      "sum": [
+        "Scr_pkts",
+        "Des_pkts"
+      ],
+      "need": "packet_byte_counts"
+    },
+    "mean_packet_size": {
+      "bytes": [
+        "Scr_ip_bytes",
+        "Des_ip_bytes"
+      ],
+      "packets": [
+        "total_packet"
+      ],
+      "need": "packet_size"
+    },
+    "paket_rate": {
+      "numerator": [
+        "total_packet"
+      ],
+      "denominator": [
+        "Duration"
+      ],
+      "need": "rate"
+    },
+    "byte_rate": {
+      "numerator": [
+        "total_bytes"
+      ],
+      "denominator": [
+        "Duration"
+      ],
+      "need": "rate"
+    },
+    "Scr_bytes_ratio": {
+      "numerator": [
+        "Scr_bytes",
+        "Scr_ip_bytes"
+      ],
+      "denominator": [
+        "total_bytes"
+      ],
+      "need": "byte_direction"
+    },
+    "Des_bytes_ratio": {
+      "numerator": [
+        "Des_bytes",
+        "Des_ip_bytes"
+      ],
+      "denominator": [
+        "total_bytes"
+      ],
+      "need": "byte_direction"
+    },
+    "Scr_packts_ratio": {
+      "numerator": [
+        "Scr_pkts"
+      ],
+      "denominator": [
+        "total_packet"
+      ],
+      "need": "byte_direction"
+    },
+    "Des_pkts_ratio": {
+      "numerator": [
+        "Des_pkts"
+      ],
+      "denominator": [
+        "total_packet"
+      ],
+      "need": "byte_direction"
+    }
+  },
+  "fill_values": {
+    "Des_port": 80.0,
+    "Duration": 0.053554500000000005,
+    "Scr_bytes": 45.0,
+    "Des_bytes": 54.0,
+    "missed_bytes": 0.0,
+    "Scr_pkts": 4.0,
+    "Scr_ip_bytes": 367.0,
+    "Des_pkts": 2.0,
+    "Des_ip_bytes": 112.0,
+    "dns_qclass": 0.0,
+    "dns_qtype": 0.0,
+    "dns_rcode": 0.0,
+    "Scr_mean_packet_size": 67.0,
+    "Des_mean_packet_size": 134.0,
+    "total_bytes": 1340.0,
+    "total_packet": 7.0,
+    "mean_packet_size": 86.0,
+    "paket_rate": 401.7139796464917,
+    "byte_rate": 26014.568158168575,
+    "Scr_bytes_ratio": 0.5,
+    "Des_bytes_ratio": 0.5,
+    "Scr_packts_ratio": 0.5,
+    "Des_pkts_ratio": 0.5
+  },
+  "one_hot_categories": {
+    "Protocol": [
+      "icmp",
+      "tcp",
+      "udp"
+    ],
+    "Service": [
+      "-",
+      "dns",
+      "ftp",
+      "http",
+      "smb",
+      "ssl"
+    ],
+    "Conn_state": [
+      "OTH",
+      "REJ",
+      "RSTO",
+      "RSTR",
+      "RSTRH",
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "SF",
+      "SH",
+      "SHR"
+    ],
+    "dns_AA": [
+      "-",
+      "F",
+      "T"
+    ],
+    "dns_RD": [
+      "-",
+      "F",
+      "T"
+    ],
+    "dns_RA": [
+      "-",
+      "F",
+      "T"
+    ],
+    "dns_rejected": [
+      "-",
+      "F",
+      "T"
+    ]
+  },
+  "full_features": [
+    "Des_port",
+    "Duration",
+    "Scr_bytes",
+    "Des_bytes",
+    "missed_bytes",
+    "Scr_pkts",
+    "Scr_ip_bytes",
+    "Des_pkts",
+    "Des_ip_bytes",
+    "dns_qclass",
+    "dns_qtype",
+    "dns_rcode",
+    "Scr_mean_packet_size",
+    "Des_mean_packet_size",
+    "total_bytes",
+    "total_packet",
+    "mean_packet_size",
+    "paket_rate",
+    "byte_rate",
+    "Scr_bytes_ratio",
+    "Des_bytes_ratio",
+    "Scr_packts_ratio",
+    "Des_pkts_ratio",
+    "Protocol=icmp",
+    "Protocol=tcp",
+    "Protocol=udp",
+    "Protocol=other",
+    "Service=-",
+    "Service=dns",
+    "Service=ftp",
+    "Service=http",
+    "Service=smb",
+    "Service=ssl",
+    "Service=other",
+    "Conn_state=OTH",
+    "Conn_state=REJ",
+    "Conn_state=RSTO",
+    "Conn_state=RSTR",
+    "Conn_state=RSTRH",
+    "Conn_state=S0",
+    "Conn_state=S1",
+    "Conn_state=S2",
+    "Conn_state=S3",
+    "Conn_state=SF",
+    "Conn_state=SH",
+    "Conn_state=SHR",
+    "Conn_state=other",
+    "dns_AA=-",
+    "dns_AA=F",
+    "dns_AA=T",
+    "dns_AA=other",
+    "dns_RD=-",
+    "dns_RD=F",
+    "dns_RD=T",
+    "dns_RD=other",
+    "dns_RA=-",
+    "dns_RA=F",
+    "dns_RA=T",
+    "dns_RA=other",
+    "dns_rejected=-",
+    "dns_rejected=F",
+    "dns_rejected=T",
+    "dns_rejected=other"
+  ],
+  "compact_features": [
+    "Des_ip_bytes",
+    "Scr_bytes_ratio",
+    "Scr_packts_ratio",
+    "Des_port",
+    "Scr_pkts",
+    "Des_bytes_ratio",
+    "Scr_ip_bytes",
+    "Conn_state=S0",
+    "total_packet",
+    "Des_pkts",
+    "Protocol=tcp",
+    "mean_packet_size"
+  ],
+  "label_out": "label",
+  "type_out": "attack_type"
+}

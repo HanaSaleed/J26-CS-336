@@ -75,3 +75,21 @@ def test_feature_importance_finds_the_informative_column():
     y = (X["signal"] > 0.5).astype(int)
     t = ft.feature_importance(X, y, sample=500, trees=30, seed=1)
     assert t.iloc[0]["feature"] == "signal" and t["cumulative_percent"].iloc[-1] == 100.0
+
+
+def test_derived_totals_rates_and_shares_use_earlier_columns():
+    d = pd.DataFrame({"a": [10, 0, 5], "b": [30, 0, 5], "t": [2.0, 0.0, 5.0]})
+    spec = {"total": {"sum": ["a", "b"]},
+            "rate": {"numerator": ["total"], "denominator": ["t"]},
+            "share_a": {"numerator": ["a"], "denominator": ["total"]}}
+    out = ft.add_ratio_features(d, spec)
+    assert out["total"].tolist() == [40, 0, 10]
+    assert out["rate"].iloc[0] == 20.0 and out["rate"].iloc[2] == 2.0 and np.isnan(out["rate"].iloc[1])
+    assert out["share_a"].iloc[0] == 0.25 and np.isnan(out["share_a"].iloc[1])
+
+
+def test_feature_need_reads_the_need_of_a_derived_column():
+    spec = {"rate": {"numerator": ["a"], "denominator": ["b"], "need": "rate"}, "size": {"bytes": ["a"], "packets": ["b"]}}
+    flags = pd.DataFrame(columns=["flag", "columns", "missing_percent"])
+    assert ft.feature_need("rate", {}, spec, flags) == "rate (calculated)"
+    assert ft.feature_need("size", {}, spec, flags) == "packet_size (calculated)"

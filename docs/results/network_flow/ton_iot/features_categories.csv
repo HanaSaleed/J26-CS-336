@@ -1,0 +1,8 @@
+column,values_kept,values
+Protocol,3,"icmp, tcp, udp"
+Service,6,"-, dns, ftp, http, smb, ssl"
+Conn_state,12,"OTH, REJ, RSTO, RSTR, RSTRH, S0, S1, S2, S3, SF, SH, SHR"
+dns_AA,3,"-, F, T"
+dns_RD,3,"-, F, T"
+dns_RA,3,"-, F, T"
+dns_rejected,3,"-, F, T"

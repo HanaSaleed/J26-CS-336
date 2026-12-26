@@ -1,0 +1,10 @@
+,gaps_in_train,median_used,gaps_percent
+Scr_mean_packet_size,1931,67.0,3.06
+Des_mean_packet_size,11977,134.0,18.96
+mean_packet_size,9,86.0,0.01
+paket_rate,1577,401.7139796464917,2.5
+byte_rate,1577,26014.568158168575,2.5
+Scr_bytes_ratio,9,0.5,0.01
+Des_bytes_ratio,9,0.5,0.01
+Scr_packts_ratio,9,0.5,0.01
+Des_pkts_ratio,9,0.5,0.01

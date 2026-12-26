@@ -1,0 +1,64 @@
+feature,importance,cumulative_percent,information_need
+Des_ip_bytes,0.079,7.9,packet_byte_counts
+Scr_bytes_ratio,0.0736,15.3,byte_direction (calculated)
+Scr_packts_ratio,0.07111,22.4,byte_direction (calculated)
+Des_port,0.05965,28.3,destination_port
+Scr_pkts,0.055,33.8,packet_byte_counts
+Des_bytes_ratio,0.05251,39.1,byte_direction (calculated)
+Scr_ip_bytes,0.0507,44.2,packet_byte_counts
+Conn_state=S0,0.0493,49.1,connection_state
+total_packet,0.04403,53.5,packet_byte_counts (calculated)
+Des_pkts,0.03977,57.5,packet_byte_counts
+Protocol=tcp,0.0341,60.9,protocol_application
+mean_packet_size,0.03338,64.2,packet_size (calculated)
+Protocol=udp,0.03289,67.5,protocol_application
+Des_mean_packet_size,0.03142,70.6,packet_size (calculated)
+Des_pkts_ratio,0.02966,73.6,byte_direction (calculated)
+dns_rejected=F,0.02542,76.2,protocol_application
+total_bytes,0.02492,78.6,packet_byte_counts (calculated)
+Service=dns,0.02431,81.1,protocol_application
+Scr_bytes,0.01913,83.0,packet_byte_counts
+dns_RA=F,0.01668,84.7,protocol_application
+Des_bytes,0.01562,86.2,packet_byte_counts
+Duration,0.01499,87.7,flow_duration
+paket_rate,0.01151,88.9,rate (calculated)
+dns_qtype,0.01022,89.9,protocol_application
+dns_RD=F,0.00987,90.9,protocol_application
+byte_rate,0.00933,91.8,rate (calculated)
+Scr_mean_packet_size,0.00902,92.7,packet_size (calculated)
+dns_RD=T,0.00808,93.5,protocol_application
+dns_RD=-,0.00744,94.3,protocol_application
+Conn_state=SHR,0.00665,94.9,connection_state
+dns_rejected=-,0.00573,95.5,protocol_application
+dns_AA=-,0.00513,96.0,protocol_application
+dns_RA=T,0.00488,96.5,protocol_application
+Conn_state=SF,0.00452,97.0,connection_state
+dns_rejected=T,0.00447,97.4,protocol_application
+dns_RA=-,0.00444,97.8,protocol_application
+dns_AA=F,0.00358,98.2,protocol_application
+Service=-,0.00326,98.5,protocol_application
+Conn_state=OTH,0.0032,98.9,connection_state
+dns_qclass,0.00243,99.1,protocol_application
+dns_rcode,0.00206,99.3,protocol_application
+missed_bytes,0.00175,99.5,packet_byte_counts
+Service=ssl,0.00136,99.6,protocol_application
+dns_AA=T,0.00086,99.7,protocol_application
+Protocol=icmp,0.00071,99.8,protocol_application
+Conn_state=SH,0.00055,99.8,connection_state
+Service=http,0.0005,99.9,protocol_application
+Conn_state=S3,0.00032,99.9,connection_state
+Conn_state=RSTO,0.00027,99.9,connection_state
+Conn_state=REJ,0.00024,100.0,connection_state
+Conn_state=other,0.00015,100.0,connection_state
+Conn_state=S1,9e-05,100.0,connection_state
+Conn_state=RSTR,7e-05,100.0,connection_state
+Conn_state=RSTRH,5e-05,100.0,connection_state
+Service=ftp,3e-05,100.0,protocol_application
+Service=smb,2e-05,100.0,protocol_application
+Service=other,1e-05,100.0,protocol_application
+Conn_state=S2,0.0,100.0,connection_state
+Protocol=other,0.0,100.0,protocol_application
+dns_RD=other,0.0,100.0,protocol_application
+dns_AA=other,0.0,100.0,protocol_application
+dns_RA=other,0.0,100.0,protocol_application
+dns_rejected=other,0.0,100.0,protocol_application
