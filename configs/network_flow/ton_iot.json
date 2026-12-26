@@ -59,7 +59,16 @@
     "features_summary": "docs/results/network_flow/ton_iot/features_summary.csv",
     "features_balance": "docs/results/network_flow/ton_iot/features_balance_train.csv",
     "features_recipe": "docs/results/network_flow/ton_iot/features_recipe.json",
-    "figure_feature_importance": "docs/figures/network_flow/ton_iot/feature_importance.png"
+    "figure_feature_importance": "docs/figures/network_flow/ton_iot/feature_importance.png",
+    "models_comparison": "docs/results/network_flow/ton_iot/models_comparison.csv",
+    "models_selected": "docs/results/network_flow/ton_iot/models_selected.csv",
+    "models_full_vs_compact": "docs/results/network_flow/ton_iot/models_full_vs_compact.csv",
+    "models_train_versions": "docs/results/network_flow/ton_iot/models_train_versions.csv",
+    "models_per_type": "docs/results/network_flow/ton_iot/models_per_type_selected.csv",
+    "figure_models_comparison": "docs/figures/network_flow/ton_iot/models_comparison.png",
+    "figure_models_tradeoff": "docs/figures/network_flow/ton_iot/models_tradeoff.png",
+    "figure_models_confusion": "docs/figures/network_flow/ton_iot/models_confusion_selected.png",
+    "figure_models_per_type": "docs/figures/network_flow/ton_iot/models_per_type_selected.png"
   },
   "identifier_columns": {
     "src_ip": "src_ip",
@@ -388,6 +397,58 @@
     "smote": {
       "target_share": 0.5,
       "k_neighbors": 5
+    }
+  },
+  "models": {
+    "dir": "data/processed/network_flow/ton_iot/models",
+    "dir_note": "fitted models are saved here; the folder is inside data/processed, so Git ignores it",
+    "model_version": "nf-ton_iot-v1",
+    "feature_sets": [
+      "full",
+      "compact"
+    ],
+    "train_versions": [
+      "train",
+      "train_balanced"
+    ],
+    "candidates": {
+      "decision_tree": {
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "random_forest": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "extra_trees": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "lightgbm": {
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "learning_rate": 0.1
+      },
+      "adaboost": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "learning_rate": 0.5
+      }
+    },
+    "settings_note": "lightweight settings: limited depth and a limited number of trees, because the models must run on a Raspberry Pi 5",
+    "default_threshold": 0.5,
+    "fpr_budget": 0.01,
+    "fpr_budget_note": "at most 1 in 100 Normal flows may be flagged; every model is compared at this same operating point",
+    "latency": {
+      "single_records": 200,
+      "batch_rows": 10000
+    },
+    "selection": {
+      "metric": "recall_at_fpr_budget",
+      "tolerance": 0.002,
+      "prefer_feature_set": "compact"
     }
   }
 }
